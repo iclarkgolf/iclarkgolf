@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T02:10:54.331Z",
+  "updatedAt": "2026-11-30T02:54:12.844Z",
   "hotels": [
     {
       "hotelId": 12179901,
@@ -62,7 +62,7 @@
       "cityId": 18875,
       "lat": 15.162421,
       "lng": 120.584028,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -79,7 +79,7 @@
       "cityId": 18875,
       "lat": 15.16574444,
       "lng": 120.580325,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -96,7 +96,7 @@
       "cityId": 18875,
       "lat": 15.166262494457657,
       "lng": 120.58697283267975,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -113,7 +113,7 @@
       "cityId": 18875,
       "lat": 15.1702889428928,
       "lng": 120.57802015543,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -130,7 +130,7 @@
       "cityId": 18875,
       "lat": 15.1656532287598,
       "lng": 120.571128845215,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -147,7 +147,7 @@
       "cityId": 18875,
       "lat": 15.164939880371094,
       "lng": 120.57278442382812,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -164,7 +164,7 @@
       "cityId": 18875,
       "lat": 15.182796478271484,
       "lng": 120.51937103271484,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "클락 프리포트"
     },
     {
@@ -181,7 +181,7 @@
       "cityId": 18875,
       "lat": 15.166299819946289,
       "lng": 120.58255767822266,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -198,7 +198,7 @@
       "cityId": 18875,
       "lat": 15.1663132589973,
       "lng": 120.563660413027,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -215,7 +215,7 @@
       "cityId": 18875,
       "lat": 15.1640775447557,
       "lng": 120.587986707687,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -232,7 +232,7 @@
       "cityId": 18875,
       "lat": 15.166190147399902,
       "lng": 120.5824966430664,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -249,7 +249,7 @@
       "cityId": 18875,
       "lat": 15.162357330322266,
       "lng": 120.59051513671875,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -266,7 +266,7 @@
       "cityId": 18875,
       "lat": 15.165567398071289,
       "lng": 120.58576202392578,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -283,7 +283,7 @@
       "cityId": 18875,
       "lat": 15.166955947875977,
       "lng": 120.58845520019531,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -300,7 +300,7 @@
       "cityId": 18875,
       "lat": 15.165444374084473,
       "lng": 120.56147766113281,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -317,7 +317,7 @@
       "cityId": 18875,
       "lat": 15.164945602416992,
       "lng": 120.58876037597656,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -334,24 +334,7 @@
       "cityId": 18875,
       "lat": 15.163351058959961,
       "lng": 120.57467651367188,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "코리아타운·프렌드십"
-    },
-    {
-      "hotelId": 35745030,
-      "name": "슈어스테이 스튜디오 바이 베스트 웨스턴 클락뷰, 앙헬레스 시티",
-      "price": 2597,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/35745030/0/c1ff25b9fcaa3749fbe85e60d73bcd7e.jpeg?s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.7,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=35745030&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.165609359741211,
-      "lng": 120.56755065917969,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -368,7 +351,7 @@
       "cityId": 18875,
       "lat": 15.1664228439331,
       "lng": 120.585739135742,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -385,7 +368,7 @@
       "cityId": 18875,
       "lat": 15.166441917419434,
       "lng": 120.58409118652344,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -402,7 +385,7 @@
       "cityId": 18875,
       "lat": 15.165818374338158,
       "lng": 120.58771306276297,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -419,7 +402,7 @@
       "cityId": 18875,
       "lat": 15.166304400326903,
       "lng": 120.58730193681185,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -436,7 +419,7 @@
       "cityId": 18875,
       "lat": 15.167372703552246,
       "lng": 120.58952331542969,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -453,7 +436,7 @@
       "cityId": 18875,
       "lat": 15.165888786315918,
       "lng": 120.5823745727539,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -470,7 +453,7 @@
       "cityId": 18875,
       "lat": 15.167530997548,
       "lng": 120.588541924953,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -487,7 +470,7 @@
       "cityId": 18875,
       "lat": 15.165999412536621,
       "lng": 120.56961059570312,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -504,7 +487,7 @@
       "cityId": 18875,
       "lat": 15.165040969848633,
       "lng": 120.58452606201172,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -521,25 +504,8 @@
       "cityId": 18875,
       "lat": 15.140045166015625,
       "lng": 120.55998229980469,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
-    },
-    {
-      "hotelId": 8807370,
-      "name": "Clark-Pad Inn, Angeles City",
-      "price": 714.28,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/209036221.jpg?k=350c4784047491b2e0d908e2eebe9977d17893f2114903fe16302ddfea61c838&o=",
-      "starRating": 3.5,
-      "reviewScore": 8.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=8807370&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.171453475952148,
-      "lng": 120.59039306640625,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "발리바고·필드 애비뉴"
     },
     {
       "hotelId": 292525,
@@ -555,7 +521,7 @@
       "cityId": 18875,
       "lat": 15.164803504943848,
       "lng": 120.5718002319336,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -572,7 +538,7 @@
       "cityId": 18875,
       "lat": 15.169852256774902,
       "lng": 120.59019470214844,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -589,7 +555,7 @@
       "cityId": 18875,
       "lat": 15.161569595336914,
       "lng": 120.57755279541016,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -606,7 +572,7 @@
       "cityId": 18875,
       "lat": 15.163830757141113,
       "lng": 120.57627868652344,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -623,7 +589,7 @@
       "cityId": 18875,
       "lat": 15.169852256774902,
       "lng": 120.59019470214844,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -640,7 +606,7 @@
       "cityId": 18875,
       "lat": 15.165528891555047,
       "lng": 120.5818303843788,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -657,7 +623,7 @@
       "cityId": 18875,
       "lat": 15.1655991524214,
       "lng": 120.578867867984,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -674,42 +640,8 @@
       "cityId": 18875,
       "lat": 15.160768508911133,
       "lng": 120.58222198486328,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
-    },
-    {
-      "hotelId": 5810607,
-      "name": "클락 자유 무역항 지역의 프라이빗 하우스 (85m², 침실 1개, 프라이빗 욕실 1개)",
-      "price": 702.69,
-      "crossedOutPrice": 1102.69,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/5810607/0/b6bfe4ebcc330c3145a5f8d09c5b5cb5.jpeg?ce=0&s=800x600",
-      "starRating": 2.5,
-      "reviewScore": 7.9,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=5810607&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.166314,
-      "lng": 120.538726,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "앙헬레스 시내"
-    },
-    {
-      "hotelId": 14869336,
-      "name": "말라바냐스의 아파트먼트 (18m², 침실 1개, 프라이빗 욕실 1개)",
-      "price": 726.24,
-      "crossedOutPrice": 1333.33,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/14869336/0/1298e1ee7a5e581aa6b9096068eda94f.jpeg?ce=3&s=800x600",
-      "starRating": 2.5,
-      "reviewScore": 7.7,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=14869336&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.153977597180436,
-      "lng": 120.5862669721213,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "발리바고·필드 애비뉴"
     },
     {
       "hotelId": 35113436,
@@ -725,7 +657,7 @@
       "cityId": 18875,
       "lat": 15.162447929382324,
       "lng": 120.5789566040039,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -742,7 +674,7 @@
       "cityId": 18875,
       "lat": 15.16524887084961,
       "lng": 120.56851196289062,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -759,7 +691,7 @@
       "cityId": 18875,
       "lat": 15.177000045776367,
       "lng": 120.58760070800781,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -776,7 +708,7 @@
       "cityId": 18875,
       "lat": 15.137934684753418,
       "lng": 120.56229400634766,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -793,7 +725,7 @@
       "cityId": 18875,
       "lat": 15.165705680847168,
       "lng": 120.57894134521484,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -810,42 +742,8 @@
       "cityId": 18875,
       "lat": 15.169408,
       "lng": 120.58568,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
-    },
-    {
-      "hotelId": 31380596,
-      "name": "클락 자유 무역항 지역의 프라이빗 하우스 (52m², 침실 1개, 프라이빗 욕실 1개)",
-      "price": 875.97,
-      "crossedOutPrice": 904.97,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/31380596/0/f9593a96ed20eec8cc636abaa1880bdd.jpg?ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 9.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=31380596&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.167015075683594,
-      "lng": 120.5304183959961,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "앙헬레스 시내"
-    },
-    {
-      "hotelId": 706375,
-      "name": "JW 아파트먼트",
-      "price": 899.99,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/706375/0/2c89bafedcebaa686d2de8e79c167c0e.jpeg?ce=3&s=800x600",
-      "starRating": 5,
-      "reviewScore": 7.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=706375&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.163604736328125,
-      "lng": 120.57597351074219,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "코리아타운·프렌드십"
     },
     {
       "hotelId": 1177735,
@@ -861,42 +759,8 @@
       "cityId": 18875,
       "lat": 15.1627769470215,
       "lng": 120.58397406339597,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
-    },
-    {
-      "hotelId": 6953308,
-      "name": "클락 자유 무역항 지역의 아파트먼트 (48m², 침실 1개, 프라이빗 욕실 1개)",
-      "price": 929.71,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/6953308/0/01cdd4efe1228cb13054cc3d1bbb6bc8.jpeg?ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.4,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=6953308&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.167612075805664,
-      "lng": 120.53462982177734,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "앙헬레스 시내"
-    },
-    {
-      "hotelId": 5481805,
-      "name": "말라바냐스의 프라이빗 하우스 (50m², 침실 2개, 프라이빗 욕실 2개)",
-      "price": 942.66,
-      "crossedOutPrice": 1112.56,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/5481805/0/49be9a84836965b6eea2df332595aa9f.jpg?ca=19&ce=1&s=800x600",
-      "starRating": 3.5,
-      "reviewScore": 8.4,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=5481805&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.151792526245117,
-      "lng": 120.56607055664062,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "코리아타운·프렌드십"
     },
     {
       "hotelId": 984105,
@@ -912,7 +776,7 @@
       "cityId": 18875,
       "lat": 15.1726353511345,
       "lng": 120.589392185211,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -929,7 +793,7 @@
       "cityId": 18875,
       "lat": 15.165828825393852,
       "lng": 120.56837543117376,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -946,7 +810,7 @@
       "cityId": 18875,
       "lat": 15.176545,
       "lng": 120.58955,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -963,7 +827,7 @@
       "cityId": 18875,
       "lat": 15.141120910644531,
       "lng": 120.5613784790039,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -980,7 +844,7 @@
       "cityId": 18875,
       "lat": 15.110125541687012,
       "lng": 120.57820129394531,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -997,25 +861,8 @@
       "cityId": 18875,
       "lat": 15.163454055786133,
       "lng": 120.58233642578125,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
-    },
-    {
-      "hotelId": 48884641,
-      "name": "High Class 1BR at One Euphoria",
-      "price": 5301,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/515182031.jpg?k=60ba338347ab42a094a3cccb84ac22c0e7aaa43da4f2ee9b0090aa468468f486&o=",
-      "starRating": 4.5,
-      "reviewScore": 8.4,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=48884641&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.166030883789062,
-      "lng": 120.58747100830078,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "발리바고·필드 애비뉴"
     },
     {
       "hotelId": 37335422,
@@ -1031,7 +878,7 @@
       "cityId": 18875,
       "lat": 15.164212226867676,
       "lng": 120.58795928955078,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1048,7 +895,7 @@
       "cityId": 18875,
       "lat": 15.164139676338836,
       "lng": 120.5855405330658,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1065,7 +912,7 @@
       "cityId": 18875,
       "lat": 15.165088653564453,
       "lng": 120.58734130859375,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1082,7 +929,7 @@
       "cityId": 18875,
       "lat": 15.1638945297192,
       "lng": 120.590953230858,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1099,42 +946,8 @@
       "cityId": 18875,
       "lat": 15.188854338900958,
       "lng": 120.52321430166701,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "클락 프리포트"
-    },
-    {
-      "hotelId": 76715961,
-      "name": "Hi-rise 1BR at One Euphoria near to the new Red Street & Fast Wi-Fi",
-      "price": 4000,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/712400598.jpg?k=626a30a66a34bb0022981d98be19efb3ac38b341eb2ff3ab2d9e00ca73a39ff3&o=",
-      "starRating": 2.5,
-      "reviewScore": 8.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=76715961&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.165078163146973,
-      "lng": 120.58755493164062,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "발리바고·필드 애비뉴"
-    },
-    {
-      "hotelId": 31038466,
-      "name": "다우의 프라이빗 하우스 (75m², 침실 2개, 프라이빗 욕실 1개)",
-      "price": 3800,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/31038466/0/a906ea745bf674511ef5441eda09f56e.jpg?ca=28&ce=0&s=800x600",
-      "starRating": 4.5,
-      "reviewScore": 9.3,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=31038466&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.169459342956543,
-      "lng": 120.6032485961914,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "발리바고·필드 애비뉴"
     },
     {
       "hotelId": 81046265,
@@ -1150,7 +963,7 @@
       "cityId": 18875,
       "lat": 15.163454055786133,
       "lng": 120.58233642578125,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1167,7 +980,7 @@
       "cityId": 18875,
       "lat": 15.144381,
       "lng": 120.590744,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -1184,25 +997,8 @@
       "cityId": 18875,
       "lat": 15.165112482129974,
       "lng": 120.57748785614963,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
-    },
-    {
-      "hotelId": 44119013,
-      "name": "클락 자유 무역항 지역의 빌라 (100m², 침실 2개, 프라이빗 욕실 1개)",
-      "price": 3217.72,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/44119013/0/a35402efe9074c680fdd0d8eee247367.jpeg?ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=44119013&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.167516708374023,
-      "lng": 120.53568267822266,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "앙헬레스 시내"
     },
     {
       "hotelId": 30992000,
@@ -1218,7 +1014,7 @@
       "cityId": 18875,
       "lat": 15.1474056,
       "lng": 120.572372,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1235,7 +1031,7 @@
       "cityId": 18875,
       "lat": 15.16398811340332,
       "lng": 120.5827407836914,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1252,7 +1048,7 @@
       "cityId": 18875,
       "lat": 15.164460182189941,
       "lng": 120.58329772949219,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1269,7 +1065,7 @@
       "cityId": 18875,
       "lat": 15.162683486938477,
       "lng": 120.57416534423828,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1286,7 +1082,7 @@
       "cityId": 18875,
       "lat": 15.15995,
       "lng": 120.55491,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1303,7 +1099,7 @@
       "cityId": 18875,
       "lat": 15.185365368600324,
       "lng": 120.54306494841002,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "클락 프리포트"
     },
     {
@@ -1320,7 +1116,7 @@
       "cityId": 18875,
       "lat": 15.16462516784668,
       "lng": 120.56019592285156,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1337,7 +1133,7 @@
       "cityId": 18875,
       "lat": 15.163704872131348,
       "lng": 120.55904388427734,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1354,7 +1150,7 @@
       "cityId": 18875,
       "lat": 15.1644129,
       "lng": 120.5834683,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1371,7 +1167,7 @@
       "cityId": 18875,
       "lat": 15.16639232635498,
       "lng": 120.58638763427734,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1388,7 +1184,7 @@
       "cityId": 18875,
       "lat": 15.166789,
       "lng": 120.58624,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1405,7 +1201,7 @@
       "cityId": 18875,
       "lat": 15.165512084960938,
       "lng": 120.5788803100586,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1422,7 +1218,7 @@
       "cityId": 18875,
       "lat": 15.167230606079102,
       "lng": 120.58775329589844,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1439,7 +1235,7 @@
       "cityId": 18875,
       "lat": 15.137285232543945,
       "lng": 120.61259460449219,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -1456,7 +1252,7 @@
       "cityId": 18875,
       "lat": 15.162729263305664,
       "lng": 120.58282470703125,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1473,7 +1269,7 @@
       "cityId": 18875,
       "lat": 15.1518774,
       "lng": 120.590836,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1490,7 +1286,7 @@
       "cityId": 18875,
       "lat": 15.137990951538086,
       "lng": 120.5622787475586,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -1507,7 +1303,7 @@
       "cityId": 18875,
       "lat": 15.16511259275033,
       "lng": 120.60051328380065,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1524,7 +1320,7 @@
       "cityId": 18875,
       "lat": 15.164084434509277,
       "lng": 120.58802032470703,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1541,25 +1337,8 @@
       "cityId": 18875,
       "lat": 15.1220355,
       "lng": 120.5601652,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
-    },
-    {
-      "hotelId": 16849337,
-      "name": "말라바냐스의 스튜디오 프라이빗 하우스 (32m², 프라이빗 욕실 1개)",
-      "price": 1860.85,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/16849337/0/1c2832fe851b2953f7bdd919c8bf08e7.jpg?ca=13&ce=1&s=800x600",
-      "starRating": 4.5,
-      "reviewScore": 8.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=16849337&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.16201114654541,
-      "lng": 120.58293151855469,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "코리아타운·프렌드십"
     },
     {
       "hotelId": 7469741,
@@ -1575,25 +1354,8 @@
       "cityId": 18875,
       "lat": 15.161441802978516,
       "lng": 120.55342864990234,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
-    },
-    {
-      "hotelId": 6953227,
-      "name": "클락 자유 무역항 지역의 스튜디오 아파트먼트 (48m², 프라이빗 욕실 1개)",
-      "price": 929.71,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/agoda-homes/6953227/e55bbef5d83f7f942c6478fb687ea114.jpg?ca=8&ce=1&s=800x600",
-      "starRating": 3,
-      "reviewScore": 7.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=6953227&currency=PHP&checkin=2027-01-04&checkout=2027-01-05&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "앙헬레스/클락",
-      "cityId": 18875,
-      "lat": 15.16755302038451,
-      "lng": 120.53464935264583,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
-      "area": "앙헬레스 시내"
     },
     {
       "hotelId": 91378955,
@@ -1609,7 +1371,7 @@
       "cityId": 18875,
       "lat": 15.163988,
       "lng": 120.58274,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1626,7 +1388,7 @@
       "cityId": 18875,
       "lat": 15.13511848449707,
       "lng": 120.5922622680664,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -1643,7 +1405,7 @@
       "cityId": 18875,
       "lat": 15.13511848449707,
       "lng": 120.5922622680664,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "앙헬레스 시내"
     },
     {
@@ -1660,7 +1422,7 @@
       "cityId": 18875,
       "lat": 15.16344928741455,
       "lng": 120.58394622802734,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1677,7 +1439,7 @@
       "cityId": 18875,
       "lat": 15.165078163146973,
       "lng": 120.58755493164062,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
     },
     {
@@ -1694,7 +1456,7 @@
       "cityId": 18875,
       "lat": 15.160547256469727,
       "lng": 120.55194091796875,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1711,7 +1473,7 @@
       "cityId": 18875,
       "lat": 15.1641206741333,
       "lng": 120.58270263671875,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "코리아타운·프렌드십"
     },
     {
@@ -1728,8 +1490,467 @@
       "cityId": 18875,
       "lat": 15.1650343,
       "lng": 120.591423,
-      "lastSeen": "2026-11-30T02:10:45.672Z",
+      "lastSeen": "2026-11-30T02:53:56.791Z",
       "area": "발리바고·필드 애비뉴"
+    },
+    {
+      "hotelId": 104974,
+      "name": "위더스 호텔 클락",
+      "price": 4608.95,
+      "crossedOutPrice": 7800,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/104974/0/28edc4a517a840e35ae860d0efd134ea.jpeg?ce=2&s=800x600",
+      "starRating": 5,
+      "reviewScore": 8.4,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=104974&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.189570426940918,
+      "lng": 120.52525329589844,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 1165590,
+      "name": "로이스 호텔 앤 카지노",
+      "price": 5875.01,
+      "crossedOutPrice": 8000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/1165590/0/0eb32a397c766ba209c7d7396c83db3c.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.5,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=1165590&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.181290626525879,
+      "lng": 120.52880096435547,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 1115950,
+      "name": "미도리 클락 호텔 앤 카지노",
+      "price": 6447.83,
+      "crossedOutPrice": 14800,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/1115950/0/09a335ff3779f3d66795bdf4431828f0.jpeg?s=800x600",
+      "starRating": 5,
+      "reviewScore": 8.8,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=1115950&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.193227767944336,
+      "lng": 120.52156066894531,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 5862582,
+      "name": "클락 메리어트 호텔",
+      "price": 10300,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/433327615.jpg?k=acd59ad5ebf0379feb2e8cb78b815aaf3e29105dad5bff0a1fd681112450daf9&o=",
+      "starRating": 5,
+      "reviewScore": 9.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=5862582&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.191262245178223,
+      "lng": 120.5253677368164,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 10556623,
+      "name": "힐튼 클락 선 밸리 리조트",
+      "price": 10370,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/10556623/0/693b740398cde214b8de8b32d986f06b.jpeg?ce=3&s=800x600",
+      "starRating": 5,
+      "reviewScore": 9.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=10556623&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.179752349853516,
+      "lng": 120.50957489013672,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 30195247,
+      "name": "스위소텔 클락 필리핀스",
+      "price": 16150,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/30195247/0/0a5d5f96c0875a73dd66f53471e18677.jpeg?ce=3&s=800x600",
+      "starRating": 5,
+      "reviewScore": 9,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=30195247&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.191685676574707,
+      "lng": 120.52448272705078,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 2161469,
+      "name": "호텔 서울",
+      "price": 3972.05,
+      "crossedOutPrice": 6600,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/2161469/0/b71c03467aedc4886bfea7b359460711.jpeg?ce=2&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.6,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=2161469&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.173694,
+      "lng": 120.512436,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 36406456,
+      "name": "엠 스테이 호텔",
+      "price": 3082.57,
+      "crossedOutPrice": 9000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/36406456/0/073957f0560a7cd1607966b9f5815661.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.9,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=36406456&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.199239730834961,
+      "lng": 120.52198028564453,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 79831202,
+      "name": "더 퍼스트 클라크 호텔 앤 레지던스",
+      "price": 4256.76,
+      "crossedOutPrice": 13440,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/79831202/0/40ebc9423b98ec704e723239b21f9801.jpeg?s=800x600",
+      "starRating": 5,
+      "reviewScore": 9.2,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=79831202&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.181532859802246,
+      "lng": 120.57624053955078,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 37280629,
+      "name": "온 호텔 클락 브랜치",
+      "price": 2716.48,
+      "crossedOutPrice": 4500,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/37280629/0/dc36ae618397cb6021fbf790d7162ab7.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=37280629&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.174665451049805,
+      "lng": 120.51573944091797,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 18171542,
+      "name": "레니아파트텔",
+      "price": 1113.87,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/18171542/0/2df1a2f448e04ddf0e493bdf442c6089.jpeg?ce=3&s=800x600",
+      "starRating": 2,
+      "reviewScore": 8,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=18171542&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.206098556518555,
+      "lng": 120.57844543457031,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 967385,
+      "name": "킹슬리스 호텔 앤 가스트로 펍",
+      "price": 3146.6,
+      "crossedOutPrice": 5000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/967385/0/6f9cb170048435a42443230e40425d63.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.5,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=967385&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.177600860595703,
+      "lng": 120.52969360351562,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 46609822,
+      "name": "더 세븐 클락 콘도",
+      "price": 1992.54,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/46609822/0/79b784f309d4392eedb3cdb5691b8d81.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 9.3,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=46609822&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.173201560974121,
+      "lng": 120.50947570800781,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 84042124,
+      "name": "The Henry Glass House Clark",
+      "price": 6609.24,
+      "crossedOutPrice": 16000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/84042124/0/caebe817c098dbfdcbfcb46e63b9e78d.jpeg?ce=3&s=800x600",
+      "starRating": 5,
+      "reviewScore": 9.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=84042124&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.183508,
+      "lng": 120.52688,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 60584321,
+      "name": "OYUSTAY Clark Terrace",
+      "price": 2290.28,
+      "crossedOutPrice": 5000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/60584321/0/eda4d1a036766cafe5fd6e739515b253.jpeg?ce=3&s=800x600",
+      "starRating": 4.5,
+      "reviewScore": 8.8,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=60584321&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.199084281921387,
+      "lng": 120.52220153808594,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 52530815,
+      "name": "The Glory Hotel",
+      "price": 4111.91,
+      "crossedOutPrice": 7000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/52530815/0/b723fd7ad84fd36a1b09ac9059e0b65a.jpeg?ce=3&s=800x600",
+      "starRating": 4,
+      "reviewScore": 8.7,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=52530815&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.190074920654297,
+      "lng": 120.53939819335938,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 37664131,
+      "name": "발레 B&B",
+      "price": 3402,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/37664131/-1/9a515da26d6f9f25e65c67f1257962d7.jpg?ce=0&s=800x600",
+      "starRating": 3,
+      "reviewScore": 9,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=37664131&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.17223834991455,
+      "lng": 120.58557891845703,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "발리바고·필드 애비뉴"
+    },
+    {
+      "hotelId": 33110908,
+      "name": "레드도어즈 앳 골든 빅토리 호텔 마발라캇 팜팡가",
+      "price": 802.24,
+      "crossedOutPrice": 1122.47,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/33110908/0/848ce24eee33931649644623d8c126ce.jpeg?ce=3&s=800x600",
+      "starRating": 2,
+      "reviewScore": 6.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=33110908&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.222886085510254,
+      "lng": 120.57445526123047,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 36717921,
+      "name": "오로라 빌라 앤 캐빈 리조트",
+      "price": 9652.5,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/36717921/-1/97330ca4c496dd1fc1e7d0e48d922b74.jpg?ce=0&s=800x600",
+      "starRating": 5,
+      "reviewScore": 8.5,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=36717921&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.18686294555664,
+      "lng": 120.50169372558594,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 93115075,
+      "name": "The K Grand Hotel",
+      "price": 5250.67,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/93115075/0/4ad4238ba8981d72842d897b09b56dcd.png?ce=3&s=800x600",
+      "starRating": 4,
+      "reviewScore": 8.2,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=93115075&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.174237,
+      "lng": 120.51574,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 2962287,
+      "name": "코레곤 호텔",
+      "price": 5670,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/2962287/0/40be04d1716d228b20eff5952f1a7686.jpg?ce=2&s=800x600",
+      "starRating": 2.5,
+      "reviewScore": 8.9,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=2962287&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.177985664052015,
+      "lng": 120.51337729964561,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 97549457,
+      "name": "D'Heights Studio",
+      "price": 917.28,
+      "crossedOutPrice": 1357.28,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/97549457/0/58117539fbcc3bee23412dd5a5176545.jpg?ce=3&s=800x600",
+      "starRating": 5,
+      "reviewScore": 9.1,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=97549457&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.17806,
+      "lng": 120.51063,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 72980741,
+      "name": "LJENJ Apartelle near Clark Airport",
+      "price": 1661.53,
+      "crossedOutPrice": 6646.12,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/72980741/0/f0a4518005e7e6ef3ee496f2255a420a.jpg?ce=2&s=800x600",
+      "starRating": 2,
+      "reviewScore": 7.5,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=72980741&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.206136703491211,
+      "lng": 120.57789611816406,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 98160815,
+      "name": "Koregon Hotel and Pool Villas",
+      "price": 6278.78,
+      "crossedOutPrice": 9000,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/98160815/0/ff3383b5de28bb59a29b604aaa066cb3.jpg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.7,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=98160815&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.177964,
+      "lng": 120.51425,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 4521249,
+      "name": "더 맨션",
+      "price": 4512.12,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/4521249/0/66fdf30cbaba2e13dfe788de9b39db4f.jpg?ce=4&s=800x600",
+      "starRating": 4,
+      "reviewScore": 9.3,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=4521249&currency=PHP&checkin=2027-01-04&checkout=2027-01-05&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.202947616577148,
+      "lng": 120.52136993408203,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 703625,
+      "name": "Olle Hotel Clark City powered by Cocotel",
+      "price": 2678.75,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/703625/0/9bd918bacabf960640616532f291aa6b.jpeg?ce=3&s=800x600",
+      "starRating": 3,
+      "reviewScore": 8.2,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=703625&currency=PHP&checkin=2027-01-04&checkout=2027-01-05&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.174678802490234,
+      "lng": 120.51947784423828,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
+    },
+    {
+      "hotelId": 78495616,
+      "name": "NEMO POOL VILLA",
+      "price": 17999.1,
+      "crossedOutPrice": 0,
+      "currency": "PHP",
+      "image": "http://pix8.agoda.net/hotelImages/78495616/0/255c295426618069c5e920ff2af15f41.png?ce=2&s=800x600",
+      "starRating": 3,
+      "reviewScore": 10,
+      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=78495616&currency=PHP&checkin=2027-01-04&checkout=2027-01-05&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
+      "region": "마발라캇(팜팡가)",
+      "cityId": 176012,
+      "lat": 15.17460823059082,
+      "lng": 120.51815795898438,
+      "lastSeen": "2026-11-30T02:54:02.130Z",
+      "area": "클락 프리포트"
     },
     {
       "hotelId": 48216276,
@@ -2210,441 +2431,6 @@
       "cityId": 180098,
       "lat": 15.046212196350098,
       "lng": 120.6965103149414
-    },
-    {
-      "hotelId": 104974,
-      "name": "위더스 호텔 클락",
-      "price": 4608.95,
-      "crossedOutPrice": 7800,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/104974/0/28edc4a517a840e35ae860d0efd134ea.jpeg?ce=2&s=800x600",
-      "starRating": 5,
-      "reviewScore": 8.4,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=104974&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.189570426940918,
-      "lng": 120.52525329589844
-    },
-    {
-      "hotelId": 1165590,
-      "name": "로이스 호텔 앤 카지노",
-      "price": 5875.01,
-      "crossedOutPrice": 8000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/1165590/0/0eb32a397c766ba209c7d7396c83db3c.jpeg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=1165590&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.181290626525879,
-      "lng": 120.52880096435547
-    },
-    {
-      "hotelId": 1115950,
-      "name": "미도리 클락 호텔 앤 카지노",
-      "price": 6447.83,
-      "crossedOutPrice": 14800,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/1115950/0/09a335ff3779f3d66795bdf4431828f0.jpeg?s=800x600",
-      "starRating": 5,
-      "reviewScore": 8.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=1115950&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.193227767944336,
-      "lng": 120.52156066894531
-    },
-    {
-      "hotelId": 5862582,
-      "name": "클락 메리어트 호텔",
-      "price": 10300,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/433327615.jpg?k=acd59ad5ebf0379feb2e8cb78b815aaf3e29105dad5bff0a1fd681112450daf9&o=",
-      "starRating": 5,
-      "reviewScore": 9.1,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=5862582&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.191262245178223,
-      "lng": 120.5253677368164
-    },
-    {
-      "hotelId": 10556623,
-      "name": "힐튼 클락 선 밸리 리조트",
-      "price": 10370,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/10556623/0/693b740398cde214b8de8b32d986f06b.jpeg?ce=3&s=800x600",
-      "starRating": 5,
-      "reviewScore": 9.1,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=10556623&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.179752349853516,
-      "lng": 120.50957489013672
-    },
-    {
-      "hotelId": 30195247,
-      "name": "스위소텔 클락 필리핀스",
-      "price": 16150,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/30195247/0/0a5d5f96c0875a73dd66f53471e18677.jpeg?ce=3&s=800x600",
-      "starRating": 5,
-      "reviewScore": 9,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=30195247&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.191685676574707,
-      "lng": 120.52448272705078
-    },
-    {
-      "hotelId": 2161469,
-      "name": "호텔 서울",
-      "price": 3972.05,
-      "crossedOutPrice": 6600,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/2161469/0/b71c03467aedc4886bfea7b359460711.jpeg?ce=2&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.6,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=2161469&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.173694,
-      "lng": 120.512436
-    },
-    {
-      "hotelId": 36406456,
-      "name": "엠 스테이 호텔",
-      "price": 3082.57,
-      "crossedOutPrice": 9000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/36406456/0/073957f0560a7cd1607966b9f5815661.jpeg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.9,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=36406456&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.199239730834961,
-      "lng": 120.52198028564453
-    },
-    {
-      "hotelId": 79831202,
-      "name": "더 퍼스트 클라크 호텔 앤 레지던스",
-      "price": 4256.76,
-      "crossedOutPrice": 13440,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/79831202/0/40ebc9423b98ec704e723239b21f9801.jpeg?s=800x600",
-      "starRating": 5,
-      "reviewScore": 9.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=79831202&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.181532859802246,
-      "lng": 120.57624053955078
-    },
-    {
-      "hotelId": 37280629,
-      "name": "온 호텔 클락 브랜치",
-      "price": 2716.48,
-      "crossedOutPrice": 4500,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/37280629/0/dc36ae618397cb6021fbf790d7162ab7.jpeg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.1,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=37280629&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.174665451049805,
-      "lng": 120.51573944091797
-    },
-    {
-      "hotelId": 967385,
-      "name": "킹슬리스 호텔 앤 가스트로 펍",
-      "price": 3146.6,
-      "crossedOutPrice": 5000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/967385/0/6f9cb170048435a42443230e40425d63.jpeg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=967385&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.177600860595703,
-      "lng": 120.52969360351562
-    },
-    {
-      "hotelId": 46609822,
-      "name": "더 세븐 클락 콘도",
-      "price": 1992.54,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/46609822/0/79b784f309d4392eedb3cdb5691b8d81.jpeg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 9.3,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=46609822&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.173201560974121,
-      "lng": 120.50947570800781
-    },
-    {
-      "hotelId": 84042124,
-      "name": "The Henry Glass House Clark",
-      "price": 6609.24,
-      "crossedOutPrice": 16000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/84042124/0/caebe817c098dbfdcbfcb46e63b9e78d.jpeg?ce=3&s=800x600",
-      "starRating": 5,
-      "reviewScore": 9.1,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=84042124&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.183508,
-      "lng": 120.52688
-    },
-    {
-      "hotelId": 60584321,
-      "name": "OYUSTAY Clark Terrace",
-      "price": 2290.28,
-      "crossedOutPrice": 5000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/60584321/0/eda4d1a036766cafe5fd6e739515b253.jpeg?ce=3&s=800x600",
-      "starRating": 4.5,
-      "reviewScore": 8.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=60584321&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.199084281921387,
-      "lng": 120.52220153808594
-    },
-    {
-      "hotelId": 52530815,
-      "name": "The Glory Hotel",
-      "price": 4111.91,
-      "crossedOutPrice": 7000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/52530815/0/b723fd7ad84fd36a1b09ac9059e0b65a.jpeg?ce=3&s=800x600",
-      "starRating": 4,
-      "reviewScore": 8.7,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=52530815&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.190074920654297,
-      "lng": 120.53939819335938
-    },
-    {
-      "hotelId": 37664131,
-      "name": "발레 B&B",
-      "price": 3402,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/37664131/-1/9a515da26d6f9f25e65c67f1257962d7.jpg?ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 9,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=37664131&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.17223834991455,
-      "lng": 120.58557891845703
-    },
-    {
-      "hotelId": 36717921,
-      "name": "오로라 빌라 앤 캐빈 리조트",
-      "price": 9652.5,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/36717921/-1/97330ca4c496dd1fc1e7d0e48d922b74.jpg?ce=0&s=800x600",
-      "starRating": 5,
-      "reviewScore": 8.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=36717921&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.18686294555664,
-      "lng": 120.50169372558594
-    },
-    {
-      "hotelId": 35130439,
-      "name": "클락 자유 무역항 지역의 아파트먼트 (51m², 침실 2개, 프라이빗 욕실 1개)",
-      "price": 1580.95,
-      "crossedOutPrice": 2790,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/35130439/0/1dd175cc37c31fdd9406dee8bcc170e1.jpg?ce=0&s=800x600",
-      "starRating": 2.5,
-      "reviewScore": 7.9,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=35130439&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.166201,
-      "lng": 120.532845
-    },
-    {
-      "hotelId": 18962493,
-      "name": "Angeles House Collection near CLARK Airport",
-      "price": 1711,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/18962493/0/83e298fe2ddda8e1769bcf1f873a55b5.jpg?ca=26&ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 7.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=18962493&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.16767,
-      "lng": 120.53326
-    },
-    {
-      "hotelId": 28374322,
-      "name": "클락 자유 무역항 지역의 프라이빗 하우스 (55m², 침실 2개, 프라이빗 욕실 1개)",
-      "price": 1401.48,
-      "crossedOutPrice": 1441.48,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/28374322/0/44daf0d2011f4fde861f52c10c13f17e.jpg?ce=0&s=800x600",
-      "starRating": 2.5,
-      "reviewScore": 7.4,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=28374322&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.167678,
-      "lng": 120.5334
-    },
-    {
-      "hotelId": 93115075,
-      "name": "The K Grand Hotel",
-      "price": 5250.67,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/93115075/0/4ad4238ba8981d72842d897b09b56dcd.png?ce=3&s=800x600",
-      "starRating": 4,
-      "reviewScore": 8.2,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=93115075&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.174237,
-      "lng": 120.51574
-    },
-    {
-      "hotelId": 34736676,
-      "name": "Cozy Home Deca Clark",
-      "price": 2300,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/724670305.jpg?k=235137b5b4134457ad093deed2198beb186f73d377446d316944467cdb942120&o=",
-      "starRating": 3.5,
-      "reviewScore": 9.3,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=34736676&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.168292045593262,
-      "lng": 120.53145599365234
-    },
-    {
-      "hotelId": 31066872,
-      "name": "Townhouse Stays",
-      "price": 1493.75,
-      "crossedOutPrice": 1603.7,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/62272723/0/1f63adf2b01da85f710cef80deb79091.jpg?ce=0&s=800x600",
-      "starRating": 3,
-      "reviewScore": 7.3,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=31066872&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.168111,
-      "lng": 120.53067
-    },
-    {
-      "hotelId": 56696422,
-      "name": "Cozy Condo in Clark Pampanga with Free Parking & Pool Access",
-      "price": 3011,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/565797874.jpg?k=1758508e79b8fec249ea7cbe1451921ae75fdbf7d28a786d7a36f48961d4b8cd&o=",
-      "starRating": 2.5,
-      "reviewScore": 7.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=56696422&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.178159713745117,
-      "lng": 120.50946044921875
-    },
-    {
-      "hotelId": 21996907,
-      "name": "Balcony & 2BR TownHouse - near Clark Airport & Aqua Planet - TRP2",
-      "price": 2399,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/373017589.jpg?k=e8cd9ea0f0a92f5867a9692d3771e62420414196c6e408a6a1ba36b2b2db685f&o=",
-      "starRating": 3.5,
-      "reviewScore": 7,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=21996907&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.168105125427246,
-      "lng": 120.5305404663086
-    },
-    {
-      "hotelId": 74341708,
-      "name": "AnnEs Pad, Modern Studio Near Clark Pampanga",
-      "price": 1700,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/685476505.jpg?k=6d8b014bf7dd259129a1d5a6c0ba287ff5635968c51ae044614dec9d97614786&o=",
-      "starRating": 3.5,
-      "reviewScore": 8.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=74341708&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.167122840881348,
-      "lng": 120.53565979003906
-    },
-    {
-      "hotelId": 81570735,
-      "name": "Homey Hideout- Athena and Noah Units",
-      "price": 2250,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/779102221.jpg?k=27dc3478c3130300ee66031a8d289eef7ec673cd6bea93aa1f57a9c80d147bed&o=",
-      "starRating": 4,
-      "reviewScore": 9.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=81570735&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.231261253356934,
-      "lng": 120.6316909790039
-    },
-    {
-      "hotelId": 34169527,
-      "name": "Kege's Pad - 2 Bedroom Townhouse near Clark Airport & Aqua Planet - TRP8",
-      "price": 2399,
-      "crossedOutPrice": 0,
-      "currency": "PHP",
-      "image": "http://q-xx.bstatic.com/xdata/images/hotel/840x460/524961830.jpg?k=0c64a9368979df31307477ca37632c1e536d70c1fa93b96288c013296cbcb140&o=",
-      "starRating": 3,
-      "reviewScore": 7.5,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=34169527&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.166218757629395,
-      "lng": 120.53288269042969
-    },
-    {
-      "hotelId": 98160815,
-      "name": "Koregon Hotel and Pool Villas",
-      "price": 6278.78,
-      "crossedOutPrice": 9000,
-      "currency": "PHP",
-      "image": "http://pix8.agoda.net/hotelImages/98160815/0/ff3383b5de28bb59a29b604aaa066cb3.jpg?ce=3&s=800x600",
-      "starRating": 3,
-      "reviewScore": 8.8,
-      "bookingUrl": "https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=98160815&currency=PHP&checkin=2026-12-14&checkout=2026-12-15&NumberofAdults=2&NumberofChildren=0&Rooms=1&pcs=6",
-      "region": "마발라캇(팜팡가)",
-      "cityId": 176012,
-      "lat": 15.177964,
-      "lng": 120.51425
     },
     {
       "hotelId": 236674,
