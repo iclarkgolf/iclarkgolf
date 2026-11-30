@@ -230,12 +230,13 @@ async function main() {
         const label = CITY_IDS.find((c) => c.id === CORE_CITY_ID).label;
         const today = new Date().toISOString();
         const got = new Map();
-        let calls = 0, okCalls = 0;
+        let calls = 0, okCalls = 0, coreMax = CORE_MAX_RESULTS;
         for (const dayOffset of CORE_DAY_OFFSETS) {
                 for (const sortBy of CORE_SORTS) {
                         calls++;
-                        let r = await fetchAgoda(siteId, apiKey, CORE_CITY_ID, label, null, { sortBy, dayOffset, maxResult: CORE_MAX_RESULTS, minStar: CORE_MIN_STAR });
-                        if (r === null) {
+                        let r = await fetchAgoda(siteId, apiKey, CORE_CITY_ID, label, null, { sortBy, dayOffset, maxResult: coreMax, minStar: CORE_MIN_STAR });
+                        if (r === null && coreMax !== MAX_RESULTS_PER_CITY) {
+                                coreMax = MAX_RESULTS_PER_CITY; // 한 번 막히면 이후 호출은 처음부터 기본 개수로
                                 // 개수 제한에 걸렸을 수 있으니 기본 개수로 한 번 더
                                 r = await fetchAgoda(siteId, apiKey, CORE_CITY_ID, label, null, { sortBy, dayOffset, maxResult: MAX_RESULTS_PER_CITY, minStar: CORE_MIN_STAR });
                         }
