@@ -386,39 +386,38 @@ function renderTotal(data, totalPhp, pax){
   const krw = krwOf(totalPhp, data);
   document.getElementById('out-total-usd').textContent = fmtPhp(totalPhp);
   document.getElementById('out-total-krw').innerHTML = '송금하실 금액 약 <b style="color:#fff;">' + fmtKrw(krw) + '</b> (해외송금 수수료·환율 포함)' + (pax > 0 ? ' · 1인 ' + fmtPhp(totalPhp / pax) : '')
-    + '<br><span style="display:inline-block;margin-top:6px;background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;font-size:11.5px;color:#fff;">💳 카드 결제 가능 (VISA·Master)</span>';
+    ;
   return krw;
 }
 
 function renderPay(data, totalPhp){
   const box = document.getElementById('paySection');
   if (!isConfirm(data)) {
-    // 견적서 단계: 카드 결제가 된다는 것과 예상 금액만 미리 보여줌 (결제 버튼은 확정서에서 열림)
-    const depUsd = cardUsd(totalPhp * DEPOSIT_RATE, data), fullUsd = cardUsd(totalPhp, data);
-    if (!depUsd) { box.style.display = 'none'; return; }
+    // 2026-11-30: 견적서에는 카드 결제 안내를 넣지 않고 해외송금 정보만 (카드는 홈페이지 광고용)
+    if (!(Number(totalPhp) > 0)) { box.style.display = 'none'; return; }
     box.innerHTML = `
-      <div class="pay-head">💳 결제 방법 안내</div>
-      <div class="dep-box">
-        <div class="dep-t">카드 결제 가능 (VISA·Master · PayPal 계정 없어도 됩니다)</div>
-        <div class="dep-n" style="margin-bottom:6px;">
-          · <b>예약금 10% 카드 결제</b> 예상 US$${depUsd.toLocaleString()} + 잔금은 BDO 해외송금<br>
-          · <b>전액 카드 결제</b> 예상 US$${fullUsd.toLocaleString()} (출발 30일 이전까지)<br>
-          · <b>전액 해외송금</b> 예상 ${fmtKrw(krwOf(totalPhp, data))}<br>
-          카드 결제 금액은 미화(USD)이며 카드 결제 수수료 4%가 포함됩니다.</div>
-        <div class="dep-n" style="color:#065f46;font-weight:700;margin:0;">✔ 확정서가 발행되면 이 자리에서 바로 카드로 결제하실 수 있습니다.</div>
-      </div>`;
+      <div class="pay-head">🏦 송금 안내</div>
+      ${remitHtml(data, totalPhp, true)}`;
     box.style.display = 'block';
     return;
   }
   const krw = krwOf(totalPhp, data);
   const row = (l, v, copy) => `<div class="pay-row"><span class="l">${l}</span><span class="v">${esc(v)}</span>${copy ? `<button type="button" onclick="copyPay('${esc(v)}')">복사</button>` : ''}</div>`;
   box.innerHTML = `
-    <div class="pay-head">💳 송금 안내</div>
-    ${depositHtml(data, totalPhp)}
-    <div class="pay-amount">
-      <div><div class="k">송금하실 금액 (원화)</div><div class="krw">${fmtKrw(krw)}</div><div class="php">확정 금액 ${fmtPhp(totalPhp)} · 해외송금 수수료·환율 포함</div></div>
-      ${data.payDeadline ? `<div style="text-align:right;"><div class="k">입금 기한</div><div class="due">${esc(data.payDeadline)} 까지</div></div>` : ''}
+    <div class="pay-head">🏦 송금 안내</div>
+    ${remitHtml(data, totalPhp, false)}`;
+  box.style.display = 'block';
+}
+
+/* 2026-11-30: 해외송금 안내(금액·방법·계좌)를 견적서에도 똑같이 보여 줌 — 견적서는 '예상' 금액 */
+function remitHtml(data, totalPhp, isQuote){
+  const krw = krwOf(totalPhp, data);
+  const row = (l, v, copy) => `<div class="pay-row"><span class="l">${l}</span><span class="v">${esc(v)}</span>${copy ? `<button type="button" onclick="copyPay('${esc(v)}')">복사</button>` : ''}</div>`;
+  return `    <div class="pay-amount">
+      <div><div class="k">${isQuote ? '예상 송금 금액 (원화)' : '송금하실 금액 (원화)'}</div><div class="krw">${fmtKrw(krw)}</div><div class="php">${isQuote ? '견적 금액' : '확정 금액'} ${fmtPhp(totalPhp)} · 해외송금 수수료·환율 포함</div></div>
+      ${!isQuote && data.payDeadline ? `<div style="text-align:right;"><div class="k">입금 기한</div><div class="due">${esc(data.payDeadline)} 까지</div></div>` : ''}
     </div>
+    <a href="remit-guide.html" style="display:block;text-align:center;background:#1b4332;color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px;margin:10px 0;font-size:14.5px;">📘 해외송금 하는 방법 자세히 보기 →</a>
     <div class="pay-steps">
       <b>1.</b> 은행 앱에서 <b>해외송금</b> 메뉴를 엽니다.<br>
       <b>2.</b> 아래 정보를 입력하고 받는 통화는 <b>PHP(필리핀 페소)</b>로 선택합니다.<br>
@@ -440,8 +439,7 @@ function renderPay(data, totalPhp){
       ${row('국가', PAY.country)}
       ${row('이메일', PAY.email, true)}
     </div>
-    <div class="pay-foot">⚠️ 입금 기한 내 미입금 시 예약이 자동 취소될 수 있습니다. 입금이 확인되면 예약을 진행하고 바우처를 보내드립니다.</div>`;
-  box.style.display = 'block';
+    ${isQuote ? '<div class="pay-foot">ℹ️ 견적서는 예약이 아닙니다. 확정서가 발행되면 확정 금액을 위 계좌로 송금해 주세요.</div>' : ''}<div class="pay-foot"${isQuote ? ' style="display:none"' : ''}>⚠️ 입금 기한 내 미입금 시 예약이 자동 취소될 수 있습니다. 입금이 확인되면 예약을 진행하고 바우처를 보내드립니다.</div>`;
 }
 
 /* ── 2026-10-28: 카드 결제 (PayPal — PayPal 계정 없어도 VISA·Master 카드로 결제) ──
@@ -450,6 +448,9 @@ function renderPay(data, totalPhp){
    결제되면 PJ에게 이메일 알림(Web3Forms). */
 const PAYPAL_CLIENT_ID = 'BAAjglGNVCaB7LgXBOggtR2z1x9W4o5MiL1VIhVv8WBAznvT7ejEKH7-fFbaRhalKDCkeSn_AUULglPOBA';
 const CARD_FEE_RATE = 0.04, DEPOSIT_RATE = 0.10, FULL_CARD_MIN_DAYS = 30;
+// 2026-11-30: 카드 결제(예약금·전액 모두)는 출발 2개월(60일) 전 예약에만 — 그 안쪽 일정은 해외송금만
+const CARD_MIN_DAYS = 60;
+function cardAllowed(data){ const d = daysToDeparture(data); return d === null || d >= CARD_MIN_DAYS; }
 function cardUsd(php, data){
   const r = data.rate || {};
   const applied = Number(r.appliedUsdPhp) || 53.2;
@@ -465,6 +466,10 @@ function depositHtml(data, totalPhp){
   const depUsd = cardUsd(totalPhp * DEPOSIT_RATE, data);
   const fullUsd = cardUsd(totalPhp, data);
   if (!depUsd) return '';
+  if (!cardAllowed(data)) {
+    return `<div class="dep-box"><div class="dep-t">🏦 이번 일정은 해외송금(BDO)으로 받습니다</div>
+      <div class="dep-n" style="margin:0;">출발까지 2개월이 남지 않은 일정이라 카드 결제는 어렵습니다. 카드 결제는 출발 2개월 전에 예약하실 때만 가능합니다. 아래 계좌로 입금 기한까지 송금해 주세요.</div></div>`;
+  }
   const restKrw = krwOf(totalPhp * (1 - DEPOSIT_RATE), data);
   const days = daysToDeparture(data);
   const fullOk = days === null || days >= FULL_CARD_MIN_DAYS;
@@ -572,7 +577,7 @@ async function notifyDeposit(data, plan, order){
   } catch(e) { console.warn('결제 알림 실패(무시)', e); }
 }
 
-const TERMS = [["제1조 (견적서와 확정서)", "견적서는 예상 금액을 안내하는 문서이며 예약이 아닙니다. 견적서 금액은 확정서 발행 전까지 골프장·호텔 사정에 따라 바뀔 수 있습니다. 예약 내용과 금액은 확정서 발행으로 정해집니다."], ["제2조 (전액 입금)", "확정서가 발행되면 확정서에 적힌 입금 기한까지 전액을 입금하셔야 합니다. 기한 내 입금되지 않으면 예약은 자동 취소됩니다."], ["제3조 (바우처 발행)", "골프장·호텔 예약은 전액 입금이 확인된 후에 진행되며, 완불이 되어야 바우처가 발행됩니다."], ["제4조 (바우처 발행 후 취소·변경 불가)", "바우처가 발행된 골프장·호텔은 환불과 변경(날짜·시간·인원·이름)이 되지 않습니다. 이용이 어려운 경우 예약자께서 바우처에 적힌 이름 그대로 다른 분께 양도(재판매)하셔야 합니다."], ["제5조 (차량 환불)", "차량(픽업·드롭·전용차량)은 이용일 7일 전까지 취소하시면 환불해 드립니다. 이용일 7일 이내 취소는 환불되지 않습니다."], ["제6조 (현지 별도 지불)", "카트비·캐디피·캐디팁 등 \"현지 별도 지불\"로 표시된 항목은 골프장에서 직접 내시며 확정 금액에 포함되지 않습니다."], ["제7조 (결제 방법)", "① 예약금: 확정서 발행 후 확정 금액의 10%를 예약금으로 신용카드(VISA·Master, PayPal 결제)로 결제하시면 예약이 접수됩니다. ② 잔금: 잔액(90%)은 확정서의 입금 기한까지 필리핀 현지 계좌(BDO)로 해외송금하셔야 합니다. 송금 금액은 확정서의 원화 송금 금액 기준이며 해외송금 수수료·환율 차이가 포함됩니다. ③ 전액 카드 결제: 출발일(체크인일) 기준 30일 이전에 한하여 확정 금액 전액을 카드로 결제하실 수 있습니다. 출발 30일 이내에는 예약금만 카드로 결제하실 수 있으며 잔금은 해외송금으로 납부하셔야 합니다. ④ 카드 결제 금액은 미화(USD)로 청구되며 카드 결제 수수료 4%가 포함됩니다. ⑤ 해외송금 후에는 송금 확인증을 카카오톡(tourjang2)으로 보내주세요."]];
+const TERMS = [["제1조 (견적서와 확정서)", "견적서는 예상 금액을 안내하는 문서이며 예약이 아닙니다. 견적서 금액은 확정서 발행 전까지 골프장·호텔 사정에 따라 바뀔 수 있습니다. 예약 내용과 금액은 확정서 발행으로 정해집니다."], ["제2조 (전액 입금)", "확정서가 발행되면 확정서에 적힌 입금 기한까지 전액을 입금하셔야 합니다. 기한 내 입금되지 않으면 예약은 자동 취소됩니다."], ["제3조 (바우처 발행)", "골프장·호텔 예약은 전액 입금이 확인된 후에 진행되며, 완불이 되어야 바우처가 발행됩니다."], ["제4조 (바우처 발행 후 취소·변경 불가)", "바우처가 발행된 골프장·호텔은 환불과 변경(날짜·시간·인원·이름)이 되지 않습니다. 이용이 어려운 경우 예약자께서 바우처에 적힌 이름 그대로 다른 분께 양도(재판매)하셔야 합니다."], ["제5조 (차량 환불)", "차량(픽업·드롭·전용차량)은 이용일 7일 전까지 취소하시면 환불해 드립니다. 이용일 7일 이내 취소는 환불되지 않습니다."], ["제6조 (현지 별도 지불)", "카트비·캐디피·캐디팁 등 \"현지 별도 지불\"로 표시된 항목은 골프장에서 직접 내시며 확정 금액에 포함되지 않습니다."], ["제7조 (결제 방법)", "① 카드 결제는 출발일(체크인일) 기준 2개월 이전에 예약하시는 경우에만 가능하며, 출발 2개월 이내의 예약은 전액 필리핀 현지 계좌(BDO) 해외송금으로 받습니다. 예약금: 확정서 발행 후 확정 금액의 10%를 예약금으로 신용카드(VISA·Master, PayPal 결제)로 결제하시면 예약이 접수됩니다. ② 잔금: 잔액(90%)은 확정서의 입금 기한까지 필리핀 현지 계좌(BDO)로 해외송금하셔야 합니다. 송금 금액은 확정서의 원화 송금 금액 기준이며 해외송금 수수료·환율 차이가 포함됩니다. ③ 전액 카드 결제: 출발일(체크인일) 기준 30일 이전에 한하여 확정 금액 전액을 카드로 결제하실 수 있습니다. 출발 30일 이내에는 예약금만 카드로 결제하실 수 있으며 잔금은 해외송금으로 납부하셔야 합니다. ④ 카드 결제 금액은 미화(USD)로 청구되며 카드 결제 수수료 4%가 포함됩니다. ⑤ 해외송금 후에는 송금 확인증을 카카오톡(tourjang2)으로 보내주세요."]];
 /* 약관 — 견적서·확정서 공통. payment.html(입금 안내)의 약관과 같은 내용. 바꾸면 두 곳을 함께 고칠 것 */
 function renderTerms(){
   document.getElementById('termsBox').innerHTML = '<h4>📜 예약·환불 약관</h4>' + TERMS.map(t => `<div class="art"><b>${t[0]}</b>${t[0].startsWith('제4조') ? '<span class="hl">' + t[1] + '</span>' : t[1]}</div>`).join('');
