@@ -38,6 +38,27 @@ const PINNED_HOTELS = [
   { id: 48216276, name: '더 타임스 호텔 (THE TIMES HOTEL)' },
   { id: 46778063, name: '더 코아 호텔 앤 스파 (THE KOA HOTEL & SPA)' },
 ];
+
+// ★ 2026-11-30 핵심 지역은 "평점 좋은 40개"가 아니라 "모든 호텔"을 싣는다
+// 클락 프리포트 · 코리아타운 · 프렌드십 하이웨이 · 필드 애비뉴 · 발리바고 — 한국 손님이 실제로 묵는 곳.
+// 아고다는 한 번에 받을 수 있는 개수가 정해져 있어서, 정렬 방식을 바꿔 가며(평점순·싼순·비싼순·추천순·별점순)
+// 두 날짜(2주 뒤, 5주 뒤)로 여러 번 물어보고 합친다. 그날 매진이라 안 온 호텔도 지난 데이터로 30일간 남겨 둔다.
+const CORE_CITY_ID = 18875; // 앙헬레스/클락
+const CORE_SORTS = ['AllGuestsReviewScore', 'PriceAsc', 'PriceDesc', 'Recommended', 'StarRatingDesc'];
+const CORE_DAY_OFFSETS = [14, 35];
+const CORE_MAX_RESULTS = 100;
+const CORE_MIN_STAR = 1;           // 별점 없는 개인 집·콘도 매물은 빼고, 1성 이상 호텔은 모두
+const CORE_KEEP_DAYS = 30;          // 안 보인 지 30일 넘으면 목록에서 뺌
+
+// 좌표로 동네 이름 붙이기 (대략적인 경계)
+function coreArea(lat, lng) {
+    lat = Number(lat); lng = Number(lng);
+    if (!lat || !lng) return '';
+    if (lat >= 15.150 && lat <= 15.182 && lng >= 120.583 && lng <= 120.610) return '발리바고·필드 애비뉴';
+    if (lat > 15.176 && lng < 120.583) return '클락 프리포트';
+    if (lat >= 15.145 && lat <= 15.176 && lng >= 120.545 && lng < 120.583) return '코리아타운·프렌드십';
+    return '앙헬레스 시내';
+}
 const PINNED_REGION = { id: 18875, label: '앙헬레스/클락' };
 
 // ★ 주력 상품 — 호텔 목록 맨 위에 항상 나오는 호텔 (2026-11-03)
@@ -64,9 +85,9 @@ const DELAY_BETWEEN_CALLS_MS = 500;
 
 const AGODA_ENDPOINT = 'http://affiliateapi7643.agoda.com/affiliateservice/lt_v1';
 
-function nextWeekDates() {
+function nextWeekDates(dayOffset) {
     const inDate = new Date();
-    inDate.setDate(inDate.getDate() + 14);
+    inDate.setDate(inDate.getDate() + (dayOffset || 14));
     const outDate = new Date(inDate);
     outDate.setDate(outDate.getDate() + 1);
     const fmt = (d) => d.toISOString().slice(0, 10);
@@ -82,8 +103,9 @@ function sleep(ms) {
 const MAX_TRIES = 3;
 const TIMEOUT_MS = 30000;
 
-async function fetchAgodaOnce(siteId, apiKey, cityId, hotelIds) {
-    const { checkIn, checkOut } = nextWeekDates();
+async function fetchAgodaOnce(siteId, apiKey, cityId, hotelIds, opt) {
+    opt = opt || {};
+    const { checkIn, checkOut } = nextWeekDates(opt.dayOffset);
     const body = {
           criteria: {
                   checkInDate: checkIn,
@@ -94,9 +116,9 @@ async function fetchAgodaOnce(siteId, apiKey, cityId, hotelIds) {
                             language: 'ko-kr',
                             // 호텔 번호로 조회할 때는 개수·정렬·별점 조건을 넣으면 아고다가 거부함
                             ...(hotelIds ? {} : {
-                                      maxResult: MAX_RESULTS_PER_CITY,
-                                      sortBy: 'AllGuestsReviewScore', // 후기·평점이 좋은 순서로 정렬
-                                      minimumStarRating: 3,
+                                      maxResult: opt.maxResult || MAX_RESULTS_PER_CITY,
+                                      sortBy: opt.sortBy || 'AllGuestsReviewScore', // 기본: 후기·평점이 좋은 순서로 정렬
+                                      minimumStarRating: opt.minStar != null ? opt.minStar : 3,
                             }),
                             occupancy: { numberOfAdult: 2, numberOfChildren: 0 },
                   },
@@ -123,10 +145,10 @@ async function fetchAgodaOnce(siteId, apiKey, cityId, hotelIds) {
 }
 
 // 성공하면 호텔 목록, 3번 다 실패하면 null (→ 이 지역은 지난번 데이터를 그대로 유지)
-async function fetchAgoda(siteId, apiKey, cityId, regionLabel, hotelIds) {
+async function fetchAgoda(siteId, apiKey, cityId, regionLabel, hotelIds, opt) {
     for (let t = 1; t <= MAX_TRIES; t++) {
           try {
-                  const results = await fetchAgodaOnce(siteId, apiKey, cityId, hotelIds);
+                  const results = await fetchAgodaOnce(siteId, apiKey, cityId, hotelIds, opt);
                   return results.map((h) => ({
                             hotelId: h.hotelId,
                             name: h.hotelName,
@@ -139,6 +161,7 @@ async function fetchAgoda(siteId, apiKey, cityId, regionLabel, hotelIds) {
                             bookingUrl: h.landingURL,
                             region: regionLabel,
                             cityId,
+                            ...(h.latitude && h.longitude ? { lat: Number(h.latitude), lng: Number(h.longitude) } : {}),
                             ...(hotelIds ? { pinned: true } : {}),
                   }));
           } catch (err) {
@@ -202,8 +225,71 @@ async function main() {
         await sleep(DELAY_BETWEEN_CALLS_MS);
   }
 
-  // ② 지역별 평점순 목록
+  // ①-2 핵심 지역(앙헬레스/클락) 전체 호텔 — 여러 정렬 × 두 날짜로 모아서 합침
+  {
+        const label = CITY_IDS.find((c) => c.id === CORE_CITY_ID).label;
+        const today = new Date().toISOString();
+        const got = new Map();
+        let calls = 0, okCalls = 0;
+        for (const dayOffset of CORE_DAY_OFFSETS) {
+                for (const sortBy of CORE_SORTS) {
+                        calls++;
+                        let r = await fetchAgoda(siteId, apiKey, CORE_CITY_ID, label, null, { sortBy, dayOffset, maxResult: CORE_MAX_RESULTS, minStar: CORE_MIN_STAR });
+                        if (r === null) {
+                                // 개수 제한에 걸렸을 수 있으니 기본 개수로 한 번 더
+                                r = await fetchAgoda(siteId, apiKey, CORE_CITY_ID, label, null, { sortBy, dayOffset, maxResult: MAX_RESULTS_PER_CITY, minStar: CORE_MIN_STAR });
+                        }
+                        if (r) {
+                                okCalls++;
+                                for (const h of r) { if (!got.has(h.hotelId)) got.set(h.hotelId, h); }
+                        }
+                        await sleep(DELAY_BETWEEN_CALLS_MS);
+                }
+        }
+        // 이번에 안 온 호텔은 지난 데이터에서 30일까지 유지 (가격은 0 = 아고다에서 확인)
+        let kept = 0;
+        if (okCalls > 0) {
+                for (const old of previous) {
+                        if (old.cityId !== CORE_CITY_ID || got.has(old.hotelId) || seen.has(old.hotelId)) continue;
+                        const last = old.lastSeen ? new Date(old.lastSeen) : null;
+                        if (!last || (Date.now() - last.getTime()) > CORE_KEEP_DAYS * 86400000) continue;
+                        got.set(old.hotelId, { ...old, price: 0, crossedOutPrice: 0, soldOut: true });
+                        kept++;
+                }
+        } else {
+                for (const old of previous) { if (old.cityId === CORE_CITY_ID && !seen.has(old.hotelId)) got.set(old.hotelId, old); }
+        }
+        let added = 0;
+        for (const h of got.values()) {
+                if (seen.has(h.hotelId)) continue;
+                if (!h.soldOut) { h.lastSeen = today; delete h.soldOut; }
+                const area = coreArea(h.lat, h.lng);
+                if (area) h.area = area;
+                seen.add(h.hotelId); hotels.push(h); added++;
+        }
+        if (okCalls > 0) okCities++; else keptCities++;
+        console.log(`  - ${label} 핵심 지역 전체: ${okCalls}/${calls}번 조회 성공, 호텔 ${added}개 (그중 매진·지난 데이터 유지 ${kept}개)`);
+  }
+
+  // ①-3 단골 호텔인데 그날 매진이라 어디에도 안 잡힌 곳 → 이름과 예약 링크만이라도 남김 (관리자 견적서에서 고를 수 있게)
+  for (const p of PINNED_HOTELS) {
+        if (seen.has(p.id)) continue;
+        const old = previous.find((h) => h.hotelId === p.id);
+        seen.add(p.id);
+        hotels.push({
+                hotelId: p.id, name: (old && old.name) || p.name, image: (old && old.image) || '',
+                starRating: (old && old.starRating) || 0, reviewScore: (old && old.reviewScore) || 0,
+                bookingUrl: (old && old.bookingUrl) || `https://www.agoda.com/ko-kr/partners/partnersearch.aspx?cid=1969951&hid=${p.id}&currency=PHP`,
+                price: 0, crossedOutPrice: 0, currency: 'PHP', region: PINNED_REGION.label, cityId: PINNED_REGION.id,
+                pinned: true, soldOut: true,
+                ...(old && old.lat ? { lat: old.lat, lng: old.lng, area: old.area } : {}),
+        });
+        console.log(`  - 단골 호텔 ${p.name}: 이번엔 가격 없음(매진) → 이름·링크만 유지`);
+  }
+
+  // ② 지역별 평점순 목록 (핵심 지역은 위에서 이미 다 받았으므로 건너뜀)
   for (const { id: cityId, label } of CITY_IDS) {
+        if (cityId === CORE_CITY_ID) continue;
         let results = await fetchAgoda(siteId, apiKey, cityId, label);
         if (results === null || results.length === 0) {
                 // 실패했거나 0개가 오면 사이트에서 호텔이 사라지지 않도록 지난번 목록을 그대로 씀
