@@ -34,6 +34,9 @@ const CITY_IDS = [
 const PINNED_HOTELS = [
   { id: 83260113, name: '망고 스위트 (Mango Suites - Angeles)' },
   { id: 47937777, name: '엠마우스 콘도텔 (Emmaus Condotel)' },
+  // 2026-11-30 앙헬레스 코리아타운 — 한국 손님들이 즐겨 찾는데 후기 수가 적어 평점순 40위 안에 안 잡히던 호텔
+  { id: 48216276, name: '더 타임스 호텔 (THE TIMES HOTEL)' },
+  { id: 46778063, name: '더 코아 호텔 앤 스파 (THE KOA HOTEL & SPA)' },
 ];
 const PINNED_REGION = { id: 18875, label: '앙헬레스/클락' };
 
