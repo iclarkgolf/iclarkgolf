@@ -6033,7 +6033,7 @@ function q2Prefill(p){
     // 숙소
     var h=q2FindHotel(p.hotelId,p.hotelName);
     if(!h && p.hotelName && p.hotelName!=='미선택') h=Q2_HOTELS.find(function(x){return x.type==='custom';});
-    if(h){ document.getElementById('q2Hotel').value=h.id; q2HotelChanged(); if(h.type==='custom'){ set('q2h-name',p.hotelName); } if(p.hotelPhp) set('q2h-php',p.hotelPhp); if(p.hotelNights){ set('q2h-nights',p.hotelNights); document.getElementById('q2h-nights').dataset.manual=1; } }
+    if(h){ document.getElementById('q2Hotel').value=h.id; q2HotelChanged(); if(h.type==='custom'){ set('q2h-name',p.hotelName); } if(p.hotelPhp) set('q2h-php',p.hotelPhp); if(p.hotelNights){ set('q2h-nights',p.hotelNights); document.getElementById('q2h-nights').dataset.manual=1; } if(p.hotelMult){ var hm=document.getElementById('q2h-mult'); if(hm){ hm.value=p.hotelMult; hm.dataset.manual=1; } } }
     // 골프장
     (p.golf||[]).forEach(function(x){ var g=q2FindCourse(x.id,x.name); if(!g) return; Q2.golf[g.id]={ php:x.php||q2SeasonFee(g), rounds:Math.max(1,Number(x.rounds)||1) }; });
     // 항목
@@ -6057,22 +6057,41 @@ function qfLoad(){
   if(!name){ msg.textContent='이름을 입력하세요.'; msg.style.display='block'; return; }
   msg.style.display='none';
   q2Fb().then(function(o){ return o.fs.getDocs(o.fs.query(o.fs.collection(o.db,'quotes'),o.fs.where('clientName','==',name))); }).then(function(snap){
-    if(snap.empty){ msg.textContent='해당 이름의 견적서가 없습니다.'; msg.style.display='block'; return; }
-    var docs=snap.docs.sort(function(a,b){return (b.data().createdAt||0)>(a.data().createdAt||0)?1:-1;});
-    var d=docs[0].data();
+    if(snap.empty){ msg.style.color='#e74c3c'; msg.textContent='해당 이름의 견적서가 없습니다.'; msg.style.display='block'; return; }
+    var docs=snap.docs.map(function(x){ return { id:x.id, data:x.data()||{} }; }).sort(function(a,b){ return String(b.data.createdAt||'').localeCompare(String(a.data.createdAt||'')); });
+    if(docs.length===1) return qfLoadDoc(docs[0].id, docs[0].data);
+    // 2026-12-01: 같은 이름이 여러 개면 최근 순서로 목록을 보여 주고 골라서 불러오기
+    _qfPickDocs=docs;
+    msg.style.color='#374151';
+    msg.innerHTML='<div style="font-weight:700;margin-bottom:6px;">'+q2Esc(name)+' 님 견적서가 '+docs.length+'개 있습니다. 불러올 것을 고르세요 (최근 순서)</div>'
+      +docs.map(function(x,i){ var d=x.data; var dt=d.createdAt?new Date(d.createdAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+        var conf=/확정/.test(d.docType||''); var total=(d.version===2)?('₱'+Math.round(Number(d.totalPHP)||0).toLocaleString()):'-';
+        return '<button onclick="qfPick('+i+')" style="display:block;width:100%;text-align:left;margin:4px 0;padding:9px 12px;border:1px solid '+(conf?'#059669':'#d1d5db')+';background:'+(conf?'#ecfdf5':'#fff')+';border-radius:8px;cursor:pointer;font-size:13px;">'
+          +'<b>'+q2Esc(d.quoteNo||x.id)+'</b> · '+(conf?'<span style="color:#065f46;font-weight:800;">확정서</span>':'견적서')+' · '+q2Esc(d.checkIn||'-')+' ~ '+q2Esc(d.checkOut||'-')+' · '+total+' <span style="color:#9ca3af;">(저장 '+dt+')</span></button>'; }).join('');
+    msg.style.display='block';
+  }).catch(function(e){ msg.style.color='#e74c3c'; msg.textContent='오류: '+e.message; msg.style.display='block'; });
+}
+var _qfPickDocs=[];
+function qfPick(i){ var x=_qfPickDocs[i]; if(!x) return; var msg=document.getElementById('qfLoadMsg'); if(msg){ msg.style.display='none'; msg.style.color='#e74c3c'; } qfLoadDoc(x.id,x.data); }
+function qfLoadById(id){
+  q2Fb().then(function(o){ return o.fs.getDoc(o.fs.doc(o.db,'quotes',id)); }).then(function(snap){
+    if(!snap.exists()){ alert('견적서를 찾을 수 없습니다: '+id); return; }
+    return qfLoadDoc(snap.id, snap.data()||{});
+  }).catch(function(e){ alert('불러오기 실패: '+e.message); });
+}
+function qfLoadDoc(docId, d){
     if(d.version===2){
       return q2Prefill({ clientName:d.clientName, contact:d.contact, checkIn:d.checkIn!=='-'?d.checkIn:'', checkOut:d.checkOut!=='-'?d.checkOut:'', nights:d.nights, golfers:d.golfers, nonGolfers:d.nonGolfers, season:d.season, packageId:d.itineraryPackageId, remarks:d.remarks,
-        hotelId:d.hotel?d.hotel.id:'', hotelName:d.hotel?d.hotel.name:'', hotelPhp:d.hotel?d.hotel.php:0, hotelNights:d.hotel?d.hotel.nights:0,
+        hotelId:d.hotel?d.hotel.id:'', hotelName:d.hotel?d.hotel.name:'', hotelPhp:d.hotel?d.hotel.php:0, hotelNights:d.hotel?d.hotel.nights:0, hotelMult:d.hotel?d.hotel.mult:0,
         golf:(d.golf||[]).map(function(x){return {id:x.id,name:x.name,rounds:x.rounds,php:x.php};}),
         items:(d.items||[]).filter(function(x){return !x.custom;}).map(function(x){return {id:x.id,name:x.name,qty:x.qty,php:x.php,pax:x.pax};}),
         custom:(d.items||[]).filter(function(x){return x.custom;}).map(function(x){return {section:x.section,sectionLabel:x.sectionLabel,name:x.name,php:x.php,qty:x.qty,pax:x.pax};})
-      }).then(function(){ document.getElementById('q2No').value=d.quoteNo||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; document.getElementById('q2PayDue').value=d.payDeadline||''; if(typeof showToast==='function') showToast('✅ '+d.clientName+' 견적서 불러오기 완료'); });
+      }).then(function(){ document.getElementById('q2No').value=d.quoteNo||docId||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; document.getElementById('q2PayDue').value=d.payDeadline||''; if(typeof showToast==='function') showToast('✅ '+(d.quoteNo||docId)+' '+(d.docType||'견적서')+' 불러오기 완료 — 저장하면 같은 번호로 고쳐집니다'); });
     }
     // 구버전(v1) 견적서 — 기본 정보만 가져오고 항목은 새 형식으로 다시 고름
     return q2Prefill({ clientName:d.clientName, remarks:d.remarks, golfers:parseInt(d.persons)||1, packageId:d.itineraryPackageId, season:d.season,
       bannerHtml:'<div style="font-weight:800;color:#92400e;">⚠️ 구버전 견적서를 불러왔습니다</div><div style="font-size:12px;color:#374151;margin-top:4px;">이름·인원·Remarks만 가져왔습니다. 숙소·골프장·항목은 아래에서 다시 골라 저장하면 새 형식으로 바뀝니다. (손님이 보던 옛 견적서는 그대로 남아 있습니다)</div>' })
-      .then(function(){ document.getElementById('q2No').value=d.quoteNo||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; });
-  }).catch(function(e){ msg.textContent='오류: '+e.message; msg.style.display='block'; });
+      .then(function(){ document.getElementById('q2No').value=d.quoteNo||docId||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; });
 }
 
 /* ── 저장된 견적서 목록 / 삭제 ── */
@@ -6085,11 +6104,12 @@ function q2ListQuotes(){
     list.sort(function(a,b){ return String(b.data.createdAt||'').localeCompare(String(a.data.createdAt||'')); });
     _q2QuoteDocs=list;
     if(!list.length){ box.innerHTML='<span style="color:#9ca3af;">저장된 견적서가 없습니다</span>'; return; }
-    box.innerHTML='<div class="tbl-wrap"><table class="tbl" style="font-size:12.5px;"><thead><tr><th>견적번호</th><th>고객명</th><th>저장일</th><th>합계</th><th>형식</th><th>보기</th><th>삭제</th></tr></thead><tbody>'
+    box.innerHTML='<div class="tbl-wrap"><table class="tbl" style="font-size:12.5px;"><thead><tr><th>견적번호</th><th>고객명</th><th>저장일</th><th>합계</th><th>형식</th><th>불러오기</th><th>보기</th><th>삭제</th></tr></thead><tbody>'
       +list.map(function(x){ var d=x.data; var dt=d.createdAt?new Date(d.createdAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
         var total=(d.version===2)?('₱'+Math.round(Number(d.totalPHP)||0).toLocaleString()+(/확정/.test(d.docType||'')?' <span style="color:#065f46;font-size:11px;font-weight:700;">확정서</span>':'')):'-';
         return '<tr><td style="white-space:nowrap;font-weight:700;">'+q2Esc(d.quoteNo||x.id)+'</td><td style="white-space:nowrap;">'+q2Esc(d.clientName||'-')+'</td><td style="white-space:nowrap;">'+dt+'</td><td style="white-space:nowrap;">'+total+'</td>'
           +'<td>'+(d.version===2?'<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">새 형식</span>':'<span style="background:#f3f4f6;color:#6b7280;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">구버전</span>')+'</td>'
+          +'<td><button onclick="qfLoadById(\''+q2Esc(x.id)+'\')" style="background:#534AB7;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">✏️ 불러오기</button></td>'
           +'<td><a href="https://iclarkgolf.com/my-quote.html?id='+encodeURIComponent(x.id)+'" target="_blank" style="color:#534AB7;font-weight:700;text-decoration:none;white-space:nowrap;">👁 보기</a></td>'
           +'<td><button onclick="q2DeleteQuote(\''+q2Esc(x.id)+'\')" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:16px;" title="삭제">🗑️</button></td></tr>'; }).join('')
       +'</tbody></table></div>';
