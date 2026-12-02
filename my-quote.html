@@ -386,7 +386,8 @@ function renderTotal(data, totalPhp, pax){
   const krw = krwOf(totalPhp, data);
   document.getElementById('out-total-usd').textContent = fmtPhp(totalPhp);
   // 2026-11-30: 원화 금액은 보여 주지 않음 — 손님은 페소(PHP) 금액 그대로 송금 (환율 손해 방지)
-  document.getElementById('out-total-krw').innerHTML = '필리핀 페소(PHP) 금액 그대로 송금해 주세요' + (pax > 0 ? ' · 1인 ' + fmtPhp(totalPhp / pax) : '');
+  // 2026-12-02: 페소 합계 밑에 참고용 원화 금액(약 ₩)을 작은 글씨로 함께 보여 줌 — 송금은 페소 그대로
+  document.getElementById('out-total-krw').innerHTML = '<div style="font-size:15px;font-weight:700;color:#e5e7eb;margin-bottom:2px;">약 ' + fmtKrw(krw) + (pax > 0 ? ' <span style="font-size:12px;font-weight:400;">(1인 약 ' + fmtKrw(Math.ceil(krw / pax / 1000) * 1000) + ')</span>' : '') + '</div>' + '필리핀 페소(PHP) 금액 그대로 송금해 주세요' + (pax > 0 ? ' · 1인 ' + fmtPhp(totalPhp / pax) : '');
   return krw;
 }
 
