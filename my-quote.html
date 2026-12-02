@@ -648,10 +648,24 @@ function renderQuoteV2(data) {
     const qty = nights + '박' + (mult > 1 || h.type==='local' ? ' × ' + mult + (h.type==='local' ? '명' : (h.type==='custom' ? '명' : '객실')) : '');
     html += table('🏨 숙박', [`<tr><td>${esc(h.name)}${h.type==='local' ? ' <span style="font-size:11px;color:#888;">올인클루시브</span>' : ''}</td><td>${fmtPhp(h.php)} <span class="unit">/${unit}</span></td><td>${qty}</td><td>${fmtPhp(amt)}</td></tr>`]);
   }
+  // 2026-12-02 골프장 올인: inc = 포함한 카트·캐디·보험·컨슘어블 (1인·1라운드 단가)
+  const INC_N = {cart:'카트피', caddy:'캐디피', tip:'캐디팁', ins:'보험료', consum:'컨슘어블'};
+  const incOf = x => (x.inc && typeof x.inc === 'object') ? x.inc : {};
+  const incSum = x => Object.values(incOf(x)).reduce((a, v) => a + (Number(v)||0), 0);
+  // 선택 안 한 것 = 불포함(현지 별도). 새 견적서는 x.exc, 예전 견적서는 카트·캐디만
+  const excText = x => (x.exc && typeof x.exc === 'object')
+    ? Object.keys(INC_N).filter(k => x.exc[k] != null).map(k => INC_N[k] + ' ' + fmtPhp(x.exc[k])).join(' · ')
+    : [x.cart ? '카트 ' + fmtPhp(x.cart) : '', x.caddy ? '캐디 ' + fmtPhp(x.caddy) : ''].filter(Boolean).join(' · ');
+  const incLabel = x => { const ks = Object.keys(INC_N).filter(k => incOf(x)[k] != null); if (!ks.length) return ''; return (ks.length === Object.keys(INC_N).length ? '올인 ' : '') + '(그린피·' + ks.map(k => INC_N[k]).join('·') + ')'; };
+  // 포함한 것 금액 나눠 보여 주기: 그린피 ₱2,500 · 카트피 ₱1,500 ...
+  const incDetail = x => { const ks = Object.keys(INC_N).filter(k => incOf(x)[k] != null); if (!ks.length) return ''; return ['그린피 ' + fmtPhp(x.php)].concat(ks.map(k => INC_N[k] + ' ' + fmtPhp(incOf(x)[k]))).join(' · '); };
   const golfRows = (data.golf||[]).map(x => {
-    const amt = (Number(x.php)||0) * (Number(x.rounds)||0) * (Number(x.golfers)||g); total += amt;
-    const extra = [x.cart ? '카트 ' + fmtPhp(x.cart) : '', x.caddy ? '캐디 ' + fmtPhp(x.caddy) : ''].filter(Boolean).join(' · ');
-    return `<tr><td>${esc(x.name)} 그린피${extra ? '<br><span style="font-size:11px;color:#b45309;">현지 별도: ' + extra + '</span>' : ''}</td><td>${fmtPhp(x.php)} <span class="unit">/인</span></td><td>${x.rounds}R × ${x.golfers || g}명</td><td>${fmtPhp(amt)}</td></tr>`; });
+    const unit = (Number(x.php)||0) + incSum(x);
+    const amt = unit * (Number(x.rounds)||0) * (Number(x.golfers)||g); total += amt;
+    const extra = excText(x);
+    const lb = incLabel(x);
+    const dt = incDetail(x);
+    return `<tr><td>${esc(x.name)} ${lb ? esc(lb) : '그린피'}${dt ? '<br><span style="font-size:11px;color:#1b4332;">' + dt + '</span>' : ''}${extra ? '<br><span style="font-size:11px;color:#b45309;">현지 별도: ' + extra + '</span>' : ''}</td><td>${fmtPhp(unit)} <span class="unit">/인</span></td><td>${x.rounds}R × ${x.golfers || g}명</td><td>${fmtPhp(amt)}</td></tr>`; });
   html += table('⛳ 골프장' + (data.seasonLabel ? ' <span style="font-size:11px;color:#888;font-weight:400;">' + esc(data.seasonLabel) + ' 그린피</span>' : ''), golfRows);
   // 이동·레슨·식사·기타·커스텀 — 저장된 섹션 순서대로 묶기
   const groups = [];
@@ -663,8 +677,8 @@ function renderQuoteV2(data) {
   box.innerHTML = html;
 
   renderTotal(data, total, pax);
-  const hasExtra = (data.golf||[]).some(x => x.cart || x.caddy);
-  document.getElementById('out-total-note').textContent = hasExtra ? '※ 카트·캐디피는 골프장에서 현지 별도 지불' : (data.nights ? data.nights + '박 ' + (data.nights+1) + '일 기준' : '');
+  const hasExtra = (data.golf||[]).some(x => excText(x));
+  document.getElementById('out-total-note').textContent = hasExtra ? '※ 불포함 항목(카트피·캐디피 등)은 골프장에서 현지 별도 지불' : (data.nights ? data.nights + '박 ' + (data.nights+1) + '일 기준' : '');
 
   // 포함/불포함 — 패키지 연결 시 카드 목록, 아니면 선택 항목으로
   const pkgYes = Array.isArray(data.packageInclYes) ? data.packageInclYes.filter(Boolean) : [];
@@ -673,12 +687,13 @@ function renderQuoteV2(data) {
   if (!inc.length && !exc.length) {
     inc = [];
     if (data.hotel) inc.push(data.hotel.name + ' ' + data.hotel.nights + '박');
-    (data.golf||[]).forEach(x => inc.push(x.name + ' 그린피 ' + x.rounds + '라운드'));
+    (data.golf||[]).forEach(x => { const lb = incLabel(x); inc.push(x.name + ' ' + (lb || '그린피') + ' ' + x.rounds + '라운드'); });
     (data.items||[]).forEach(it => inc.push(it.name + (it.qty > 1 ? ' ×' + it.qty : '')));
     exc = [];
-    (data.golf||[]).forEach(x => { const e = [x.cart ? '카트 ' + fmtPhp(x.cart) : '', x.caddy ? '캐디 ' + fmtPhp(x.caddy) : ''].filter(Boolean).join(' · '); if (e) exc.push(x.name + ' ' + e); });
     exc.push('항공권'); exc.push('여행자 보험');
   }
+  // 골프장에서 선택 안 한 항목은 패키지 목록이 있어도 불포함에 항상 들어감
+  exc = exc.slice(); (data.golf||[]).forEach(x => { const e = excText(x); if (e) exc.unshift(x.name + ' ' + e + ' (현지 지불)'); });
   document.getElementById('out-includes').innerHTML = inc.map(i=>`<li>${esc(i)}</li>`).join('');
   document.getElementById('out-excludes').innerHTML = exc.map(i=>`<li>${esc(i)}</li>`).join('');
 

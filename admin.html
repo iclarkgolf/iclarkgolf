@@ -5507,6 +5507,13 @@ async function loadVisitorStats() {
   .q2-amt{font-size:14px;font-weight:800;color:#1b4332;text-align:right;}
   .q2-amt small{display:block;font-size:10px;font-weight:600;color:#9ca3af;}
   .q2-extra{font-size:11px;color:#b45309;margin-top:4px;}
+  /* 2026-12-02 골프장 올인: 카트·캐디·보험·컨슘어블 포함 선택 */
+  .q2-inc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px;}
+  .q2-inc .q2-inc-all{font-size:12px;font-weight:800;color:#1b4332;background:#e8f5ee;border:1.5px solid #1b4332;border-radius:6px;padding:4px 8px;cursor:pointer;}
+  .q2-inc .q2-inc-all.on{background:#1b4332;color:#fff;}
+  .q2-inc label.q2-inc-it{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#374151;margin:0;border:1px solid #e0d8ce;border-radius:6px;padding:3px 6px;background:#fff;}
+  .q2-inc label.q2-inc-it input[type=checkbox]{width:auto;margin:0;}
+  .q2-inc label.q2-inc-it input[type=number]{width:64px;padding:3px 5px;font-size:12px;}
   .q2-add{display:grid;grid-template-columns:2fr 1fr 60px 60px 40px;gap:6px;margin-top:8px;align-items:center;}
   .q2-add input{border:1.5px solid #e0d8ce;border-radius:6px;padding:7px 8px;font-size:13px;box-sizing:border-box;width:100%;}
   .q2-add button{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:8px 0;font-size:16px;font-weight:800;cursor:pointer;}
@@ -5546,7 +5553,7 @@ async function loadVisitorStats() {
   </div>
 
   <div class="q2-card">
-    <div class="q2-title">⛳ 골프장 <small>요금표 그린피(시즌 적용) × 라운드 × 골퍼 · 카트·캐디는 현지 별도 참고</small></div>
+    <div class="q2-title">⛳ 골프장 <small>요금표 그린피(시즌 적용) × 라운드 × 골퍼 · 골프장을 고르면 올인(그린피·카트피·캐디피·캐디팁·보험료·컨슘어블) 자동 포함 · 빼려면 체크 해제</small></div>
     <div id="q2GolfList"></div>
   </div>
 
@@ -5828,13 +5835,47 @@ function q2RenderGolf(){
       +'<div><label>그린피 ₱/인·라운드</label><input type="number" id="q2g-php-'+g.id+'" value="'+(on?Q2.golf[g.id].php:q2SeasonFee(g))+'" min="0" oninput="this.dataset.manual=1;q2Recalc()"></div>'
       +'<div><label>라운드</label><input type="number" id="q2g-r-'+g.id+'" value="'+(on?Q2.golf[g.id].rounds:1)+'" min="1" oninput="q2Recalc()"></div>'
       +'<div class="q2-amt" id="q2g-amt-'+g.id+'">₱0<small>× 골퍼 '+q2Golfers()+'명</small></div>'
+      +q2IncHtml(g,on?Q2.golf[g.id]:null)
       +'</div></div></div>';
   }).join('') || '<div style="font-size:12px;color:#9ca3af;">요금표에 골프장이 없습니다</div>';
 }
+/* 2026-12-02 골프장 올인 — 카트·캐디·보험·컨슘어블 (1인·1라운드 단가, 체크한 것만 그린피에 더함) */
+var Q2_INC=[{k:'cart',n:'카트피'},{k:'caddy',n:'캐디피'},{k:'tip',n:'캐디팁'},{k:'ins',n:'보험료'},{k:'consum',n:'컨슘어블'}];
+function q2IncDefault(g,k){
+  if(!g) return 0;
+  if(k==='cart') return Number(g.cart)||CART_FEE;
+  if(k==='caddy') return Number(g.caddy)||CADDY_FEE;
+  if(k==='ins') return Number(g.insurance||g.ins)||INS_FEE;
+  if(k==='tip') return Number(g.tip||g.caddyTip)||500; // 캐디팁 기본 ₱500 — 칸에서 고치면 됨
+  return Number(g.consum||g.consumable)||CONSUM_FEE;
+}
+function q2IncHtml(g,s){
+  var inc=(s&&s.inc)||{}, all=Q2_INC.every(function(x){return inc[x.k]!=null;});
+  return '<div class="q2-inc"><button type="button" class="q2-inc-all'+(all?' on':'')+'" id="q2g-all-'+g.id+'" onclick="q2GolfAllIn(\''+g.id+'\')">'+(all?'✓ 올인 포함':'올인 (전부 포함)')+'</button>'
+    +'<label class="q2-inc-it" title="그린피는 항상 포함 — 금액은 위 그린피 칸"><input type="checkbox" checked disabled>그린피</label>'
+    +Q2_INC.map(function(x){ var on=inc[x.k]!=null; var v=on?inc[x.k]:q2IncDefault(g,x.k);
+      return '<label class="q2-inc-it"><input type="checkbox" id="q2g-inc-'+x.k+'-'+g.id+'" '+(on?'checked':'')+' onchange="q2GolfInc(\''+g.id+'\')">'+x.n+' ₱<input type="number" id="q2g-incp-'+x.k+'-'+g.id+'" value="'+v+'" min="0" oninput="q2GolfInc(\''+g.id+'\')"></label>'; }).join('')
+    +'</div>';
+}
+function q2GolfInc(id){
+  var s=Q2.golf[id]; if(!s) return; s.inc={};
+  Q2_INC.forEach(function(x){ var c=document.getElementById('q2g-inc-'+x.k+'-'+id); if(c&&c.checked) s.inc[x.k]=q2Num('q2g-incp-'+x.k+'-'+id,0); });
+  var all=Q2_INC.every(function(x){return s.inc[x.k]!=null;}), b=document.getElementById('q2g-all-'+id);
+  if(b){ b.classList.toggle('on',all); b.textContent=all?'✓ 올인 포함':'올인 (전부 포함)'; }
+  q2Recalc();
+}
+function q2GolfAllIn(id){
+  var s=Q2.golf[id]; if(!s) return;
+  var all=Q2_INC.every(function(x){return s.inc&&s.inc[x.k]!=null;});
+  Q2_INC.forEach(function(x){ var c=document.getElementById('q2g-inc-'+x.k+'-'+id); if(c) c.checked=!all; });
+  q2GolfInc(id);
+}
+function q2IncSum(s){ var t=0; if(s&&s.inc) Object.keys(s.inc).forEach(function(k){ t+=Number(s.inc[k])||0; }); return t; }
+function q2IncLabel(s){ var ks=s&&s.inc?Object.keys(s.inc):[]; if(!ks.length) return ''; if(Q2_INC.every(function(x){return s.inc[x.k]!=null;})) return '올인 (그린피·'+Q2_INC.map(function(x){return x.n;}).join('·')+')'; return '그린피·'+Q2_INC.filter(function(x){return s.inc[x.k]!=null;}).map(function(x){return x.n;}).join('·'); }
 function q2GolfToggle(id){
   var on=document.getElementById('q2g-on-'+id).checked;
   var g=(getGreenfee()||[]).find(function(x){return x.id===id;});
-  if(on){ Q2.golf[id]={ php:q2Num('q2g-php-'+id, g?q2SeasonFee(g):0), rounds:Math.max(1,q2Num('q2g-r-'+id,1)) }; }
+  if(on){ Q2.golf[id]={ php:q2Num('q2g-php-'+id, g?q2SeasonFee(g):0), rounds:Math.max(1,q2Num('q2g-r-'+id,1)), inc:{} }; Q2_INC.forEach(function(x){ var c=document.getElementById('q2g-inc-'+x.k+'-'+id); if(c) c.checked=true; Q2.golf[id].inc[x.k]=q2Num('q2g-incp-'+x.k+'-'+id,q2IncDefault(g,x.k)); }); var ab=document.getElementById('q2g-all-'+id); if(ab){ ab.classList.add('on'); ab.textContent='✓ 올인 포함'; } } // 기본 = 골프장 올인
   else delete Q2.golf[id];
   document.getElementById('q2g-row-'+id).classList.toggle('on',on);
   document.getElementById('q2g-calc-'+id).style.display=on?'grid':'none';
@@ -5910,8 +5951,10 @@ function q2Recalc(){
   // 골프
   Object.keys(Q2.golf).forEach(function(id){
     var s=Q2.golf[id]; s.php=q2Num('q2g-php-'+id,s.php); s.rounds=Math.max(1,q2Num('q2g-r-'+id,1));
-    var gPhp=s.php*s.rounds*g, amt=q2P2U(gPhp); s.amountUsd=amt; total+=amt; totalPhp+=gPhp;
-    var a=document.getElementById('q2g-amt-'+id); if(a) a.innerHTML=q2FmtP(gPhp)+'<small>'+s.rounds+'R × 골퍼 '+g+'명</small>';
+    if(s.inc) Object.keys(s.inc).forEach(function(k){ var e=document.getElementById('q2g-incp-'+k+'-'+id); if(e) s.inc[k]=parseFloat(e.value)||0; });
+    var gPhp=(s.php+q2IncSum(s))*s.rounds*g, amt=q2P2U(gPhp); s.amountUsd=amt; total+=amt; totalPhp+=gPhp;
+    var lb=q2IncLabel(s);
+    var a=document.getElementById('q2g-amt-'+id); if(a) a.innerHTML=q2FmtP(gPhp)+'<small>'+(lb?lb+' · ':'')+s.rounds+'R × 골퍼 '+g+'명</small>';
   });
   // 항목
   Object.keys(Q2.items).forEach(function(key){
@@ -5941,7 +5984,7 @@ function q2BuildDoc(){
   var pkgId=q2Val('qfPackage'), pkg=pkgId?(_qfPackageMap[pkgId]||null):null;
   var quoteNo=q2Val('q2No')||'QT-001';
   var golf=Object.keys(Q2.golf).map(function(id){ var s=Q2.golf[id], gf=gfData.find(function(x){return x.id===id;})||{};
-    return { id:id, name:gf.name||id, php:s.php, usd:q2P2U(s.php), rounds:s.rounds, golfers:g, amountUsd:s.amountUsd, caddy:Number(gf.caddy)||0, cart:Number(gf.cart)||0 }; });
+    var inc=Object.assign({},s.inc||{}), exc={}; Q2_INC.forEach(function(k){ if(inc[k.k]==null) exc[k.k]=q2Num('q2g-incp-'+k.k+'-'+id,q2IncDefault(gf,k.k)); }); return { id:id, name:gf.name||id, php:s.php, usd:q2P2U(s.php), rounds:s.rounds, golfers:g, amountUsd:s.amountUsd, inc:inc, incPhp:q2IncSum(s), exc:exc, caddy:inc.caddy!=null?0:(Number(gf.caddy)||0), cart:inc.cart!=null?0:(Number(gf.cart)||0) }; });
   var items=Object.keys(Q2.items).map(function(k){ var it=Q2.items[k]; var m=Math.max(1,Number(it.mult)||1);
     return { section:it.sectionKey, sectionLabel:it.sectionLabel, id:String(it.id), name:it.name, icon:it.icon, unit:it.unit, php:it.php, usd:q2P2U(it.php), qty:it.qty, perPerson:it.perPerson, pax:m, amountUsd:it.amountUsd, custom:false }; })
     .concat(Q2.custom.map(function(c){ return { section:c.section, sectionLabel:c.sectionLabel, id:'', name:c.name, icon:'✍️', unit:'', php:c.php, usd:q2P2U(c.php), qty:c.qty, perPerson:(Number(c.mult)||1)>1, pax:Math.max(1,Number(c.mult)||1), amountUsd:c.amountUsd, custom:true }; }));
@@ -6035,7 +6078,7 @@ function q2Prefill(p){
     if(!h && p.hotelName && p.hotelName!=='미선택') h=Q2_HOTELS.find(function(x){return x.type==='custom';});
     if(h){ document.getElementById('q2Hotel').value=h.id; q2HotelChanged(); if(h.type==='custom'){ set('q2h-name',p.hotelName); } if(p.hotelPhp) set('q2h-php',p.hotelPhp); if(p.hotelNights){ set('q2h-nights',p.hotelNights); document.getElementById('q2h-nights').dataset.manual=1; } if(p.hotelMult){ var hm=document.getElementById('q2h-mult'); if(hm){ hm.value=p.hotelMult; hm.dataset.manual=1; } } }
     // 골프장
-    (p.golf||[]).forEach(function(x){ var g=q2FindCourse(x.id,x.name); if(!g) return; Q2.golf[g.id]={ php:x.php||q2SeasonFee(g), rounds:Math.max(1,Number(x.rounds)||1) }; });
+    (p.golf||[]).forEach(function(x){ var g=q2FindCourse(x.id,x.name); if(!g) return; Q2.golf[g.id]={ php:x.php||q2SeasonFee(g), rounds:Math.max(1,Number(x.rounds)||1), inc:(x.inc&&typeof x.inc==='object')?Object.assign({},x.inc):(function(){ var o={}; Q2_INC.forEach(function(k){ o[k.k]=q2IncDefault(g,k.k); }); return o; })() }; });
     // 항목
     (p.items||[]).forEach(function(x){ var f=q2FindItem(x.id,x.name); if(!f) { if(x.name) Q2.custom.push({section:'extras',sectionLabel:'🍽️ 식사 · 기타 서비스',name:x.name,php:x.php||0,qty:Math.max(1,Number(x.qty)||1)}); return; }
       Q2.items[f.sec.key+'|'+f.item.id]={ sectionKey:f.sec.key, sectionLabel:f.sec.label, id:f.item.id, name:f.item.name, icon:f.item.icon||'', unit:f.item.unit||'회', perPerson:!!f.item.perPerson, php:x.php||q2U2P(f.item.price), qty:Math.max(1,Number(x.qty)||1), mult:Math.max(1,Number(x.pax)||(f.item.perPerson?(q2Golfers()+q2NonGolfers()):1)) }; });
@@ -6083,7 +6126,7 @@ function qfLoadDoc(docId, d){
     if(d.version===2){
       return q2Prefill({ clientName:d.clientName, contact:d.contact, checkIn:d.checkIn!=='-'?d.checkIn:'', checkOut:d.checkOut!=='-'?d.checkOut:'', nights:d.nights, golfers:d.golfers, nonGolfers:d.nonGolfers, season:d.season, packageId:d.itineraryPackageId, remarks:d.remarks,
         hotelId:d.hotel?d.hotel.id:'', hotelName:d.hotel?d.hotel.name:'', hotelPhp:d.hotel?d.hotel.php:0, hotelNights:d.hotel?d.hotel.nights:0, hotelMult:d.hotel?d.hotel.mult:0,
-        golf:(d.golf||[]).map(function(x){return {id:x.id,name:x.name,rounds:x.rounds,php:x.php};}),
+        golf:(d.golf||[]).map(function(x){return {id:x.id,name:x.name,rounds:x.rounds,php:x.php,inc:x.inc||{}};}),
         items:(d.items||[]).filter(function(x){return !x.custom;}).map(function(x){return {id:x.id,name:x.name,qty:x.qty,php:x.php,pax:x.pax};}),
         custom:(d.items||[]).filter(function(x){return x.custom;}).map(function(x){return {section:x.section,sectionLabel:x.sectionLabel,name:x.name,php:x.php,qty:x.qty,pax:x.pax};})
       }).then(function(){ document.getElementById('q2No').value=d.quoteNo||docId||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; document.getElementById('q2PayDue').value=d.payDeadline||''; if(typeof showToast==='function') showToast('✅ '+(d.quoteNo||docId)+' '+(d.docType||'견적서')+' 불러오기 완료 — 저장하면 같은 번호로 고쳐집니다'); });
@@ -6730,7 +6773,7 @@ async function bkPreConfirm(id){
   if (q && q.version === 2) {
     p = { clientName: q.clientName, contact: q.contact, checkIn: q.checkIn !== '-' ? q.checkIn : '', checkOut: q.checkOut !== '-' ? q.checkOut : '', nights: q.nights, golfers: q.golfers, nonGolfers: q.nonGolfers, season: q.season, packageId: q.itineraryPackageId, remarks: q.remarks,
       hotelId: q.hotel ? q.hotel.id : '', hotelName: q.hotel ? q.hotel.name : '', hotelPhp: q.hotel ? q.hotel.php : 0, hotelNights: q.hotel ? q.hotel.nights : 0,
-      golf: (q.golf || []).map(x => ({ id: x.id, name: x.name, rounds: x.rounds, php: x.php })),
+      golf: (q.golf || []).map(x => ({ id: x.id, name: x.name, rounds: x.rounds, php: x.php, inc: x.inc || {} })),
       items: (q.items || []).filter(x => !x.custom).map(x => ({ id: x.id, name: x.name, qty: x.qty, php: x.php, pax: x.pax })),
       custom: (q.items || []).filter(x => x.custom).map(x => ({ section: x.section, sectionLabel: x.sectionLabel, name: x.name, php: x.php, qty: x.qty, pax: x.pax })) };
   } else {
