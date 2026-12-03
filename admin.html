@@ -5705,6 +5705,15 @@ function q2LoadConfig(){
     Q2_CFG.lessons=(Array.isArray(d.lessons)&&d.lessons.length)?d.lessons:def.lessons;
     Q2_CFG.extras=(Array.isArray(d.extras)&&d.extras.length)?d.extras:def.extras;
     Q2_CFG.customSections=Array.isArray(d.customSections)?d.customSections.filter(function(s){return s&&Array.isArray(s.items)&&s.items.length;}):[];
+    // 2026-12-03 「전용차량」 항목을 한 번만 자동으로 넣음 (이후 「맞춤견적 항목」 탭에서 고치거나 지워도 다시 넣지 않음)
+    if(snap.exists() && !d.seedVan20261203 && Array.isArray(d.transfers) && d.transfers.length && !d.transfers.some(function(x){return x&&/전용차량/.test(x.name||'');})){
+      var t=d.transfers.slice(), at=Math.min(2,t.length);
+      t.splice(at,0,{ id:'tvan', icon:'🚐', name:'전용차량', note:'픽업·드롭 및 전 일정 서비스 / 유류비·톨비·기사팁 불포함', pricePhp:4500, price:Math.round(4500/59.465*100)/100, unit:'일' });
+      Q2_CFG.transfers=t;
+      return q2Fb().then(function(o){ return o.fs.setDoc(o.fs.doc(o.db,'settings','quote_config'),{ transfers:t, seedVan20261203:true },{merge:true}); })
+        .then(function(){ if(typeof showToast==='function') showToast('🚐 맞춤견적 「공항 픽업·차량」에 전용차량(₱4,500/일)을 넣었습니다','success'); })
+        .catch(function(e){ console.warn('전용차량 항목 저장 실패',e.message); });
+    }
   }).catch(function(e){ console.warn('맞춤견적 항목 로드 실패 — 기본값 사용:',e.message); var def=(typeof QI_DEFAULTS!=='undefined')?QI_DEFAULTS:null; if(def){Q2_CFG.transfers=def.transfers;Q2_CFG.lessons=def.lessons;Q2_CFG.extras=def.extras;} });
 }
 function q2LoadHotels(){
