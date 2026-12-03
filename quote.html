@@ -120,8 +120,8 @@ input.inp:focus,textarea.inp:focus{border-color:var(--purple);}
 .season-note.peak{display:block;background:var(--gold-light);color:var(--gold);border:1.5px solid var(--gold-border);}
 .season-note.off{display:block;background:var(--mint-light);color:#085041;border:1.5px solid var(--mint-border);}
 
-.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.tab{flex:1;min-width:0;padding:10px 6px;border-radius:12px;border:1.5px solid var(--purple-border);background:#fff;color:var(--purple);font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;flex-wrap:wrap;-webkit-overflow-scrolling:touch;}
+.tab{flex:1 1 auto;min-width:0;padding:10px 6px;border-radius:12px;border:1.5px solid var(--purple-border);background:#fff;color:var(--purple);font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;}
 .tab.on{background:var(--purple);color:#fff;border-color:var(--purple);}
 .tab-desc{font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.6;}
 /* 여행 목적 선택 (2026-10-06) — 관광골프: 호텔·풀빌라 / 전지훈련: iClark 전용숙소·호텔 */
@@ -433,6 +433,11 @@ const TIERS = [
   { id:'mid',  name:'🏨 4성급',      desc:'시설과 가격의 균형이 좋은 숙소 (1박 ₱3,000~6,000) · 클락 인근이 먼저, "모두 보기"로 전체', test:h=>h.price>=3000 && h.price<6000 },
   { id:'eco',  name:'💰 가성비',     desc:'혼자·장기 골프 여행에 알맞은 숙소 (1박 ₱3,000 미만) · 클락 인근이 먼저, "모두 보기"로 전체', test:h=>h.price<3000 },
 ];
+// 2026-12-03 한국인 인기 호텔 — 앙헬레스 코리아타운 근처, 한국 손님이 즐겨 찾는 곳. 어느 탭이든 맨 앞에 나오고, 「한국인 인기」 탭에 모아 보여 줌.
+// 아고다에 그날 요금이 없어(매진 표시) 가격이 0이어도 빼지 않음 — 날짜를 넣고 아고다에서 빈방 확인.
+// 호텔을 더 넣으려면 아고다 hotelId를 이 목록에 추가 (agoda-hotels.json의 pinned 호텔도 자동 포함)
+const KOREAN_FAV = [48216276, 46778063, 83260113, 47937777, 78420411, 47997812];   // 더 타임스 · 더 코아 · 망고 스위트 · 엠마우스 · 프렌드십 윙크 · 가든 스위트(코리아타운)
+const KFAV_TIER = { id:'kfav', name:'🇰🇷 한국인 인기', desc:'앙헬레스 코리아타운 근처, 한국 손님이 즐겨 찾는 호텔 · 요금이 안 보이는 곳은 날짜를 넣고 「아고다에서 빈방 확인」을 누르세요' };
 const PAGE = 6;
 const DEFAULT_GREENFEE = [
   { id:'pradera',  name:'프라데라',       weekday:2500, weekend:3000, caddy:600, cart:1500 },
@@ -458,7 +463,7 @@ let HOTELS = [];                     // 아고다 호텔 (key: 'agoda-<hotelId>'
 let LOCALS = [];                     // iClark 전용숙소 (key: Firestore 문서 id)
 let VILLAS = [];                     // 풀빌라 (Firestore accommodations type:'villa' — admin 숙소 관리에서 "풀빌라"로 등록하면 자동 표시)
 let purpose = '';                    // '' | 'tour'(관광골프) | 'training'(전지훈련)
-let tier = 'lux', expanded = false, selHotel = null;   // selHotel = 숙소 key
+let tier = 'kfav', expanded = false, selHotel = null;   // selHotel = 숙소 key
 const DEFAULT_TRANSFERS = [
   {id:'t1',icon:'✈️',name:'클락 공항 → 숙소 픽업',note:'클락(CRK) 도착 편도',price:35,unit:'회'},
   {id:'t2',icon:'✈️',name:'마닐라 공항 → 숙소 픽업',note:'NAIA 도착 편도 (2시간+)',price:80,unit:'회'},
@@ -548,13 +553,13 @@ function trackAgoda(what){ if (window.gtag) gtag('event', 'quote_agoda_click', {
 /* ── 호텔 ── */
 const LOCAL_TIER = { id:'local', name:'🏠 iClark 전용', desc:'전지훈련 전용 숙소 — 프라데라 골프장 정문 앞. 1인 1실 숙박비(청소·세탁·와이파이 포함)이며, 식사와 픽업·드롭은 아래 항목에서 함께 골라 담습니다' };
 const VILLA_TIER = { id:'villa', name:'🏡 풀빌라', desc:'단체 골프·가족 여행에 알맞은 풀빌라 — 한 채를 통째로 쓰는 요금(1박·1채)' };
-function tierList(id){ return id === 'local' ? LOCALS : id === 'villa' ? VILLAS : HOTELS.filter(TIERS.find(t => t.id === id).test); }
+function tierList(id){ if (id === 'kfav') return HOTELS.filter(h => h.kfav); return id === 'local' ? LOCALS : id === 'villa' ? VILLAS : HOTELS.filter(h => h.price > 0 ? TIERS.find(t => t.id === id).test(h) : (h.kfav && id === 'eco')); }
 // 목적에 따라 보이는 숙소 탭: 관광골프 = 풀빌라·호텔 / 전지훈련 = 전용숙소·호텔 / 미선택 = 전부
 function allTiers(){
-  const L = LOCALS.length ? [LOCAL_TIER] : [], V = VILLAS.length ? [VILLA_TIER] : [];
-  if (purpose === 'training') return L.concat(TIERS);
-  if (purpose === 'tour') return V.concat(TIERS);
-  return TIERS.concat(V, L);
+  const L = LOCALS.length ? [LOCAL_TIER] : [], V = VILLAS.length ? [VILLA_TIER] : [], K = HOTELS.some(h => h.kfav) ? [KFAV_TIER] : [];
+  if (purpose === 'training') return L.concat(K, TIERS);
+  if (purpose === 'tour') return V.concat(K, TIERS);
+  return K.concat(TIERS, V, L);
 }
 function renderPurpose(){
   document.querySelectorAll('#purpose button').forEach(b => b.classList.toggle('on', b.dataset.p === purpose));
@@ -603,11 +608,11 @@ function renderHotels(){
     return `<div class="hotel${selHotel===h.key?' on':''}">
       ${h.image ? `<img class="hotel-img" src="${esc(h.image.replace(/^http:/,'https:'))}" alt="${esc(h.name)}" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="hotel-img"></div>'}
       <div class="hotel-info">
-        <div class="hotel-name">${esc(h.name)}</div>
+        <div class="hotel-name">${h.kfav ? '<span style="display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#c0392b;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:2px;">한국인 인기</span>' : ''}${esc(h.name)}</div>
         <div class="hotel-meta">${stars}${h.reviewScore ? ' · 평점 ' + h.reviewScore : ''}${h.region ? ' · 📍' + esc(h.region) : ''}</div>
-        <div class="hotel-price">참고가 ${perNight}${krwTag(h.price)} <small>/ 1박·객실</small></div>
+        <div class="hotel-price">${h.price > 0 ? `참고가 ${perNight}${krwTag(h.price)} <small>/ 1박·객실</small>` : '<small style="color:#b45309;font-size:12px;">요금은 날짜를 넣고 아고다에서 빈방 확인</small>'}</div>
         <div class="hotel-btns">
-          <a class="btn-agoda" href="${esc(agodaUrl(h.hotelId))}" target="_blank" rel="noopener sponsored" onclick="trackAgoda('${esc(h.name)}')">${n ? '이 날짜로 예약하기 →' : '아고다에서 보기 →'}</a>
+          <a class="btn-agoda" href="${esc(agodaUrl(h.hotelId))}" target="_blank" rel="noopener sponsored" onclick="trackAgoda('${esc(h.name)}')">${h.price > 0 ? (n ? '이 날짜로 예약하기 →' : '아고다에서 보기 →') : (n ? '이 날짜 빈방 확인 →' : '아고다에서 빈방 확인 →')}</a>
           <button type="button" class="add${selHotel===h.key?' on':''}" onclick="pickHotel('${h.key}')">${selHotel===h.key ? '✓ 담김' : '🛒 담기'}</button>
         </div>
       </div>
@@ -748,7 +753,7 @@ function renderSum(){
   const c = calc();
   const x = (kind, id) => `<button type="button" class="x" title="빼기" onclick="removeFromCart('${kind}','${esc(id)}')">✕</button>`;
   let rows = '';
-  if (c.h) rows += `<div class="cart-group">🏨 숙소</div><div class="cart-row"><span class="k">${esc(c.h.name)}<br><small>${c.n ? (c.h.kind === 'local' ? '객실 ' + c.n + '일 × ' + pax.g + '명' : c.h.kind === 'villa' ? c.n + '박 × 1채' + (c.h.tiers ? ' (' + villaTierNote(c.h) + ')' : '') : c.n + '박 × 객실 ' + pax.r + '개 (참고가)') : '날짜를 넣으면 계산됩니다'}</small></span><span class="v">${c.n ? fmtPhp(c.hotelPhp) + '<br>' + krwTag(c.hotelPhp) : '-'}</span>${x('hotel','')}</div>`;
+  if (c.h) rows += `<div class="cart-group">🏨 숙소</div><div class="cart-row"><span class="k">${esc(c.h.name)}<br><small>${c.n ? (c.h.kind === 'local' ? '객실 ' + c.n + '일 × ' + pax.g + '명' : c.h.kind === 'villa' ? c.n + '박 × 1채' + (c.h.tiers ? ' (' + villaTierNote(c.h) + ')' : '') : c.n + '박 × 객실 ' + pax.r + '개 (참고가)') : '날짜를 넣으면 계산됩니다'}</small></span><span class="v">${c.n ? (c.h.kind === 'agoda' && !(c.h.price > 0) ? '<small>요금 확인 후<br>견적에 넣어 드려요</small>' : fmtPhp(c.hotelPhp) + '<br>' + krwTag(c.hotelPhp)) : '-'}</span>${x('hotel','')}</div>`;
   if (c.golf.length) rows += '<div class="cart-group">⛳ 골프</div>' + c.golf.map(g => `<div class="cart-row"><span class="k">${esc(g.g.name)}<br><small>${g.rounds}라운드 × 골퍼 ${pax.g}명</small></span><span class="v">${fmtPhp(g.php)}<br>${krwTag(g.php)}</span>${x('golf', g.g.id)}</div>`).join('');
   if (c.items.length) rows += '<div class="cart-group">🚗 차량 · 레슨 · 식사 등</div>' + c.items.map(i => `<div class="cart-row"><span class="k">${esc(i.it.icon || '')} ${esc(i.it.name)}<br><small>${fmtPhp(itemPhp(i.it))} × ${i.qty}${isLesson(i.it) ? '회 × ' + lessonPpl(i.it) + '명' : (i.it.perPerson ? ' × ' + (pax.g + pax.n) + '명' : '')}</small></span><span class="v">${fmtPhp(i.amt)}<br>${krwTag(i.amt)}</span>${x('item', i.it.id)}</div>`).join('');
   $('sum-rows').innerHTML = rows || '<div class="cart-empty">장바구니가 비어 있어요.<br>위에서 필요한 것을 🛒 담아 주세요.</div>';
@@ -868,10 +873,11 @@ async function loadHotels(){
     const j = await res.json();
     const seen = new Set();
     HOTELS = (j.hotels || [])
-      .filter(h => Number(h.price) > 0)
+      .map(h => ({ ...h, kfav: KOREAN_FAV.includes(Number(h.hotelId)) || (!!h.pinned && h.region === '앙헬레스/클락') }))
+      .filter(h => Number(h.price) > 0 || h.kfav)
       .filter(h => !seen.has(h.hotelId) && seen.add(h.hotelId))
-      .map(h => ({ ...h, key: 'agoda-' + h.hotelId, kind: 'agoda', price: Number(h.price), near: HOTEL_REGIONS.includes(h.region) }))
-      .sort((a,b) => ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) || (b.near - a.near) || (b.price - a.price));
+      .map(h => ({ ...h, key: 'agoda-' + h.hotelId, kind: 'agoda', price: Number(h.price) || 0, near: HOTEL_REGIONS.includes(h.region) }))
+      .sort((a,b) => ((b.kfav ? 1 : 0) - (a.kfav ? 1 : 0)) || (a.kfav && b.kfav ? KOREAN_FAV.indexOf(Number(a.hotelId)) - KOREAN_FAV.indexOf(Number(b.hotelId)) : 0) || ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) || (b.near - a.near) || (b.price - a.price));
   } catch(e) {
     console.error('호텔 목록 불러오기 실패:', e);
     $('hotel-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:13px;">호텔 목록을 불러오지 못했어요. 아래 검색 버튼을 이용해 주세요.</div>';
