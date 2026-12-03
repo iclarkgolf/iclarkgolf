@@ -436,7 +436,8 @@ const TIERS = [
 // 2026-12-03 한국인 인기 호텔 — 앙헬레스 코리아타운 근처, 한국 손님이 즐겨 찾는 곳. 어느 탭이든 맨 앞에 나오고, 「한국인 인기」 탭에 모아 보여 줌.
 // 아고다에 그날 요금이 없어(매진 표시) 가격이 0이어도 빼지 않음 — 날짜를 넣고 아고다에서 빈방 확인.
 // 호텔을 더 넣으려면 아고다 hotelId를 이 목록에 추가 (agoda-hotels.json의 pinned 호텔도 자동 포함)
-const KOREAN_FAV = [48216276, 46778063, 83260113, 47937777, 78420411, 47997812];   // 더 타임스 · 더 코아 · 망고 스위트 · 엠마우스 · 프렌드십 윙크 · 가든 스위트(코리아타운)
+const KOREAN_FAV = [83260113, 47937777, 78420411, 47997812];   // 망고 스위트 · 엠마우스 · 프렌드십 윙크 · 가든 스위트(코리아타운)
+const HOTEL_HIDE = [48216276, 46778063];   // 2026-12-03 PJ 지시로 뺌: 더 타임스 · 더 코아 (어느 탭에도 안 나옴)
 const KFAV_TIER = { id:'kfav', name:'🇰🇷 한국인 인기', desc:'앙헬레스 코리아타운 근처, 한국 손님이 즐겨 찾는 호텔 · 요금이 안 보이는 곳은 날짜를 넣고 「아고다에서 빈방 확인」을 누르세요' };
 const PAGE = 6;
 const DEFAULT_GREENFEE = [
@@ -873,6 +874,7 @@ async function loadHotels(){
     const j = await res.json();
     const seen = new Set();
     HOTELS = (j.hotels || [])
+      .filter(h => !HOTEL_HIDE.includes(Number(h.hotelId)))
       .map(h => ({ ...h, kfav: KOREAN_FAV.includes(Number(h.hotelId)) || (!!h.pinned && h.region === '앙헬레스/클락') }))
       .filter(h => Number(h.price) > 0 || h.kfav)
       .filter(h => !seen.has(h.hotelId) && seen.add(h.hotelId))
