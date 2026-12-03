@@ -689,7 +689,7 @@ function renderGolf(){
             <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:800;color:var(--muted);">주중</span><div class="qty"><button type="button" onclick="chgGolf('${g.id}',-1)">−</button><span>${wd}R</span><button type="button" onclick="chgGolf('${g.id}',1)">+</button></div></div>
             <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:800;color:#c0392b;">주말</span><div class="qty"><button type="button" onclick="chgGolfWe('${g.id}',-1)">−</button><span>${we}R</span><button type="button" onclick="chgGolfWe('${g.id}',1)">+</button></div></div>
           </div>`
-            : `<button type="button" class="add" onclick="chgGolf('${g.id}',1)">🛒 담기</button>`}
+            : `<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;"><button type="button" class="add" onclick="chgGolf('${g.id}',1)">🛒 주중 담기</button><button type="button" class="add" style="border-color:#c0392b;color:#c0392b;" onclick="chgGolfWe('${g.id}',1)">🛒 주말 담기</button></div>`}
       </div>
     </div>`;
   }).join('');
