@@ -853,6 +853,11 @@ async function loadGolf(){
       if (Array.isArray(d.extras)    && d.extras.length)    EXTRAS    = d.extras;
       if (Array.isArray(d.customSections)) CUSTOM_SECTIONS = d.customSections.filter(x => x && Array.isArray(x.items));
     }
+    // 2026-12-03 전용차량: 관리자 항목에 아직 없으면 여기서 넣어 보여 줌 (관리자 「맞춤견적 항목」에 넣으면 그쪽 값이 우선)
+    if (!TRANSFERS.some(x => x && /전용차량/.test(x.name || ''))) {
+      const t = TRANSFERS.slice(); t.splice(Math.min(2, t.length), 0, { id:'tvan', icon:'🚐', name:'전용차량', note:'픽업·드롭 및 전 일정 서비스 / 유류비·톨비·기사팁 불포함', pricePhp:4500, price:75.67, unit:'일' });
+      TRANSFERS = t;
+    }
     if (acc) acc.forEach(ds => {
       const d = ds.data();
       if (d.active === false || (d.type !== 'local' && d.type !== 'villa')) return;
