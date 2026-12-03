@@ -483,7 +483,8 @@ let TRANSFERS = DEFAULT_TRANSFERS, LESSONS = DEFAULT_LESSONS, EXTRAS = DEFAULT_E
 let selItems = {};                   // 차량·레슨·식사 등 id → 수량
 let selPpl = {};                     // 2026-10-18: 레슨 id → 받는 인원 (안 정하면 골퍼 수)
 let pax = { g:2, n:0, r:1 };
-let selGolf = {};                    // id → rounds
+let selGolf = {};                    // id → 주중 라운드
+let selGolfWe = {};                  // 2026-12-03 id → 주말 라운드 (주중·주말 요금을 따로 계산)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -664,29 +665,45 @@ function fee(g){
   const peakWd = (g.peakWeekday != null && g.peakWeekday !== '') ? Number(g.peakWeekday) : Number(g.weekday) || 0;
   return isPeak() ? peakWd : Number(g.weekday) || 0;
 }
+// 2026-12-03 주말 요금 (요금표 주말 칸 · 성수기 주말) — 주말 값이 없으면 주중 값
+function feeWe(g){
+  const we = Number(g.weekend) || Number(g.weekday) || 0;
+  const peakWe = (g.peakWeekend != null && g.peakWeekend !== '') ? Number(g.peakWeekend) : we;
+  return isPeak() ? peakWe : we;
+}
+const golfWd = id => selGolf[id] || 0, golfWe = id => selGolfWe[id] || 0;
+const golfPhpOf = g => (fee(g) * golfWd(g.id) + feeWe(g) * golfWe(g.id)) * pax.g;
 function renderGolf(){
   $('golf-list').innerHTML = GREENFEE.filter(g => Number(g.weekday) > 0).map(g => {
-    const r = selGolf[g.id] || 0, f = fee(g);
+    const wd = golfWd(g.id), we = golfWe(g.id), r = wd + we, f = fee(g), fw = feeWe(g), sum = golfPhpOf(g);
     const extra = [g.cart ? '카트 ₱' + Number(g.cart).toLocaleString() : '', g.caddy ? '캐디 ₱' + Number(g.caddy).toLocaleString() : ''].filter(Boolean).join(' · ');
     return `<div class="golf${r?' on':''}">
       <div class="golf-top">
         <div style="min-width:0;">
           <div class="golf-name">${esc(g.name)}</div>
-          <div class="golf-fee"><b>${fmtPhp(f)}</b>${krwTag(f)} / 1인·1R${isPeak() ? ' 🔥' : ''}</div>
+          <div class="golf-fee">주중 <b>${fmtPhp(f)}</b>${krwTag(f)} · 주말 <b>${fmtPhp(fw)}</b>${krwTag(fw)} / 1인·1R${isPeak() ? ' 🔥' : ''}</div>
           ${extra ? `<div class="golf-extra">현지 별도: ${extra}</div>` : ''}
-          ${r ? `<div class="golf-total">합계 ${fmtPhp(f * r * pax.g)}${krwTag(f * r * pax.g)} · ${r}라운드 × 골퍼 ${pax.g}명</div>` : ''}
+          ${r ? `<div class="golf-total">합계 ${fmtPhp(sum)}${krwTag(sum)} · 주중 ${wd} · 주말 ${we}라운드 × 골퍼 ${pax.g}명</div>` : ''}
         </div>
-        ${r ? `<div class="qty"><button type="button" onclick="chgGolf('${g.id}',-1)">−</button><span>${r}라운드</span><button type="button" onclick="chgGolf('${g.id}',1)">+</button></div>`
+        ${r ? `<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:800;color:var(--muted);">주중</span><div class="qty"><button type="button" onclick="chgGolf('${g.id}',-1)">−</button><span>${wd}R</span><button type="button" onclick="chgGolf('${g.id}',1)">+</button></div></div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:800;color:#c0392b;">주말</span><div class="qty"><button type="button" onclick="chgGolfWe('${g.id}',-1)">−</button><span>${we}R</span><button type="button" onclick="chgGolfWe('${g.id}',1)">+</button></div></div>
+          </div>`
             : `<button type="button" class="add" onclick="chgGolf('${g.id}',1)">🛒 담기</button>`}
       </div>
     </div>`;
   }).join('');
-  const total = Object.values(selGolf).reduce((s,v) => s + v, 0);
+  const total = Object.values(selGolf).reduce((s,v) => s + v, 0) + Object.values(selGolfWe).reduce((s,v) => s + v, 0);
   $('golf-sum').textContent = total + '라운드';
 }
 function chgGolf(id, d){
   selGolf[id] = Math.max(0, Math.min(30, (selGolf[id] || 0) + d));
   if (!selGolf[id]) delete selGolf[id];
+  renderGolf(); renderSum();
+}
+function chgGolfWe(id, d){
+  selGolfWe[id] = Math.max(0, Math.min(30, (selGolfWe[id] || 0) + d));
+  if (!selGolfWe[id]) delete selGolfWe[id];
   renderGolf(); renderSum();
 }
 
@@ -731,7 +748,7 @@ function chgItem(id, d){
 }
 function removeFromCart(kind, id){
   if (kind === 'hotel') selHotel = null;
-  else if (kind === 'golf') delete selGolf[id];
+  else if (kind === 'golf') { delete selGolf[id]; delete selGolfWe[id]; }
   else delete selItems[id];
   renderHotels(); renderGolf(); renderItems(); renderSum();
 }
@@ -742,7 +759,7 @@ function calc(){
   const h = findHotel(selHotel);
   // 모두 페소: 아고다 호텔 1박·객실 PHP × 박수 × 객실 / iClark 전용숙소 1인·1일 × 박수 × 골퍼
   const hotelPhp = h && n ? (h.kind === 'local' ? (h.pricePhp || u2p(h.priceUsd)) * n * pax.g : h.kind === 'villa' ? villaPrice(h) * n : h.price * n * pax.r) : 0;
-  const golf = GREENFEE.filter(g => selGolf[g.id]).map(g => ({ g, rounds: selGolf[g.id], php: fee(g) * selGolf[g.id] * pax.g }));
+  const golf = GREENFEE.filter(g => golfWd(g.id) + golfWe(g.id) > 0).map(g => ({ g, wd: golfWd(g.id), we: golfWe(g.id), rounds: golfWd(g.id) + golfWe(g.id), php: golfPhpOf(g) }));
   const golfPhp = golf.reduce((s,x) => s + x.php, 0);
   const items = allItems().filter(it => selItems[it.id]).map(it => ({ it, qty: selItems[it.id], amt: itemAmount(it, selItems[it.id]) }));
   const itemsPhp = items.reduce((s,x) => s + x.amt, 0);
@@ -755,7 +772,7 @@ function renderSum(){
   const x = (kind, id) => `<button type="button" class="x" title="빼기" onclick="removeFromCart('${kind}','${esc(id)}')">✕</button>`;
   let rows = '';
   if (c.h) rows += `<div class="cart-group">🏨 숙소</div><div class="cart-row"><span class="k">${esc(c.h.name)}<br><small>${c.n ? (c.h.kind === 'local' ? '객실 ' + c.n + '일 × ' + pax.g + '명' : c.h.kind === 'villa' ? c.n + '박 × 1채' + (c.h.tiers ? ' (' + villaTierNote(c.h) + ')' : '') : c.n + '박 × 객실 ' + pax.r + '개 (참고가)') : '날짜를 넣으면 계산됩니다'}</small></span><span class="v">${c.n ? (c.h.kind === 'agoda' && !(c.h.price > 0) ? '<small>요금 확인 후<br>견적에 넣어 드려요</small>' : fmtPhp(c.hotelPhp) + '<br>' + krwTag(c.hotelPhp)) : '-'}</span>${x('hotel','')}</div>`;
-  if (c.golf.length) rows += '<div class="cart-group">⛳ 골프</div>' + c.golf.map(g => `<div class="cart-row"><span class="k">${esc(g.g.name)}<br><small>${g.rounds}라운드 × 골퍼 ${pax.g}명</small></span><span class="v">${fmtPhp(g.php)}<br>${krwTag(g.php)}</span>${x('golf', g.g.id)}</div>`).join('');
+  if (c.golf.length) rows += '<div class="cart-group">⛳ 골프</div>' + c.golf.map(g => `<div class="cart-row"><span class="k">${esc(g.g.name)}<br><small>주중 ${g.wd} · 주말 ${g.we}라운드 × 골퍼 ${pax.g}명</small></span><span class="v">${fmtPhp(g.php)}<br>${krwTag(g.php)}</span>${x('golf', g.g.id)}</div>`).join('');
   if (c.items.length) rows += '<div class="cart-group">🚗 차량 · 레슨 · 식사 등</div>' + c.items.map(i => `<div class="cart-row"><span class="k">${esc(i.it.icon || '')} ${esc(i.it.name)}<br><small>${fmtPhp(itemPhp(i.it))} × ${i.qty}${isLesson(i.it) ? '회 × ' + lessonPpl(i.it) + '명' : (i.it.perPerson ? ' × ' + (pax.g + pax.n) + '명' : '')}</small></span><span class="v">${fmtPhp(i.amt)}<br>${krwTag(i.amt)}</span>${x('item', i.it.id)}</div>`).join('');
   $('sum-rows').innerHTML = rows || '<div class="cart-empty">장바구니가 비어 있어요.<br>위에서 필요한 것을 🛒 담아 주세요.</div>';
   $('sum-total').textContent = fmtPhp(c.totalPhp);
@@ -789,7 +806,7 @@ async function submitApply(){
     hotelNights: c.h ? c.n : 0,
     customHotelPriceUSD: 0,
     arrDate: $('arr').value || '', depDate: $('dep').value || '',
-    golfCourses: c.golf.map(x => ({ name: x.g.name, rounds: x.rounds, gfId: x.g.id, priceUSD: Math.round(usd(fee(x.g)) * 100) / 100, pricePHP: fee(x.g) })),
+    golfCourses: c.golf.map(x => { const per = Math.round(x.php / Math.max(1, x.rounds * pax.g)); return { name: x.g.name + (x.we ? ' (주중 ' + x.wd + '·주말 ' + x.we + 'R)' : ''), rounds: x.rounds, wdRounds: x.wd, weRounds: x.we, gfId: x.g.id, priceUSD: Math.round(usd(per) * 100) / 100, pricePHP: per, pricePHPWd: fee(x.g), pricePHPWe: feeWe(x.g) }; }),
     extras: c.items.map(i => isLesson(i.it)
       ? ({ name: i.it.name + ' (' + lessonPpl(i.it) + '명 × ' + i.qty + '회)', qty: i.qty * lessonPpl(i.it), id: String(i.it.id || ''), priceUSD: Number(i.it.price) || 0, pricePHP: itemPhp(i.it), perPerson: false })
       : ({ name: i.it.name, qty: i.qty, id: String(i.it.id || ''), priceUSD: Number(i.it.price) || 0, pricePHP: itemPhp(i.it), perPerson: !!i.it.perPerson })),

@@ -5373,7 +5373,7 @@ function wiToQuote(docId) {
 function inqToQuote(docId) {
   const q = (window._inquiryDocs || []).find(x => x.id === docId);
   if (!q) { alert('견적 신청 정보를 찾을 수 없습니다. 화면을 새로고침 해주세요.'); return; }
-  const golf = Array.isArray(q.golfCourses) ? q.golfCourses.map(x => ({ id: x.gfId || '', name: x.name, rounds: x.rounds })) : [];
+  const golf = Array.isArray(q.golfCourses) ? q.golfCourses.map(x => ({ id: x.gfId || '', name: x.name, rounds: x.rounds, php: (x.weRounds ? Number(x.pricePHP) || 0 : 0) })) : [];   // 2026-12-03 주말 라운드가 섞인 문의는 맞춤견적에서 계산한 1R 평균 그린피를 그대로
   const items = Array.isArray(q.extras) ? q.extras.map(x => ({ id: x.id || '', name: x.name, qty: x.qty })) : [];
   const custom = (q.hotel === '다른 호텔 찾기' && q.customHotelPriceUSD) ? [] : [];
   q2Prefill({
