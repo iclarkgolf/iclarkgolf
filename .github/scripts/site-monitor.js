@@ -111,9 +111,22 @@ async function checkUrls(site){
 }
 
 // 2) 핵심 화면을 실제 브라우저로 열어 보기
+// 2026-12-10: 데이터베이스가 잠깐 늦게 답하는 일로 헛경보가 자주 나서(말문 홈 튜터 카드),
+// 실패한 화면은 1분 뒤 한 번 더 열어 보고 두 번 다 안 될 때만 문제로 알림
+let retriesLeft = 4;   // 사이트가 통째로 멈춘 날에도 점검이 20분 안에 끝나도록 다시 보기는 최대 4번
 async function checkPages(browser, site){
   let okCount = 0;
   for(const pg of site.pages){
+    let r = await checkOnePage(browser, site, pg);
+    if(r && retriesLeft > 0){ retriesLeft--; await new Promise(res => setTimeout(res, 60000)); r = await checkOnePage(browser, site, pg); }
+    if(r) add(site.name, r.what, r.detail); else okCount++;
+  }
+  notes.push(`${site.name}: 핵심 화면 ${okCount}/${site.pages.length}개 정상`);
+}
+// 화면 하나 점검 — 정상이면 null, 문제가 있으면 { what, detail }
+async function checkOnePage(browser, site, pg){
+  let result = null;
+  {
     const ctx = await browser.newContext({ userAgent: UA + ' Chrome/120', viewport: { width: 390, height: 844 }, locale: 'ko-KR' });
     const page = await ctx.newPage();
     const errs = [];
@@ -127,7 +140,7 @@ async function checkPages(browser, site){
     const url = site.base + pg.path;
     try{
       const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      if(!resp || resp.status() !== 200){ add(site.name, `${pg.name} 화면이 열리지 않음`, `${url} 상태 ${resp && resp.status()}`); await ctx.close(); continue; }
+      if(!resp || resp.status() !== 200){ await ctx.close(); return { what: `${pg.name} 화면이 열리지 않음`, detail: `${url} 상태 ${resp && resp.status()}` }; }
       const c = pg.check; let ok = false, detail = '';
       const deadline = Date.now() + 25000;
       while(Date.now() < deadline && !ok){
@@ -140,15 +153,14 @@ async function checkPages(browser, site){
         }
         if(!ok) await page.waitForTimeout(1500);
       }
-      if(!ok) add(site.name, `${pg.name}: ${c.what}이(가) 안 나옴`, `${url}\n${detail}\n${errs.slice(0, 5).join('\n')}`);
-      else if(errs.length) add(site.name, `${pg.name}: 화면은 나오지만 오류 발생`, `${url}\n${errs.slice(0, 5).join('\n')}`);
-      else okCount++;
+      if(!ok) result = { what: `${pg.name}: ${c.what}이(가) 안 나옴`, detail: `${url}\n${detail}\n${errs.slice(0, 5).join('\n')}` };
+      else if(errs.length) result = { what: `${pg.name}: 화면은 나오지만 오류 발생`, detail: `${url}\n${errs.slice(0, 5).join('\n')}` };
     }catch(e){
-      add(site.name, `${pg.name} 화면 점검 실패`, `${url}\n${e.message}`);
+      result = { what: `${pg.name} 화면 점검 실패`, detail: `${url}\n${e.message}` };
     }
     await ctx.close();
   }
-  notes.push(`${site.name}: 핵심 화면 ${okCount}/${site.pages.length}개 정상`);
+  return result;
 }
 
 // 3) 자동 작업이 살아 있는지
