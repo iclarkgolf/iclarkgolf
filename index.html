@@ -2981,7 +2981,9 @@ try {
     '.icg-foot button+button{border-left:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700}' +
     '.icg-foot button:hover{background:rgba(255,255,255,.06)}' +
     '@media (max-width:1023px){.icg-pop{position:fixed;left:50%;top:50% !important;width:min(290px,80vw);' +
-    'transform:translate(-50%,-50%);animation:none}.icg-card{height:372px}}';
+    'transform:translate(-50%,-50%);animation:none}.icg-card{height:372px}}' +
+    '@media (max-width:1023px) and (max-height:520px){.icg-card{height:calc(100vh - 96px)}' +
+    '.icg-t2,.icg-chips{display:none}.icg-txt{bottom:12px}.icg-cta{margin-top:10px;padding:9px}}';
 
   var st = document.createElement('style');
   st.textContent = css;
