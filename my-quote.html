@@ -44,6 +44,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--d
 .client-item .value{font-size:15px;font-weight:700;color:var(--dark);}
 .schedule-banner{background:var(--green);padding:14px 48px;display:flex;gap:40px;}
 .sch-item .sch-label{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;margin-bottom:2px;}
+.sch-note{background:#eaf3ee;color:#1b4332;font-size:12px;line-height:1.6;padding:8px 48px;}
 .sch-item .sch-value{font-size:14px;font-weight:700;color:#fff;}
 .cost-section{padding:28px 48px;}
 .section-title{font-size:12px;font-weight:800;color:var(--green);letter-spacing:2px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--gold);}
@@ -168,6 +169,7 @@ tbody tr.ref-header td{background:#f9f9f9;font-size:11px;font-weight:700;color:#
 @media(max-width:600px){
   /* 전체 패딩 축소 */
   .header,.client-section,.schedule-banner,.cost-section,.include-section,.notice,.footer{padding-left:16px;padding-right:16px;}
+  .sch-note{padding:8px 16px;font-size:11.5px;}
   .total-section{margin:0 16px 24px;padding:16px 18px;}
   /* 헤더: 로고/견적번호 세로 배열 */
   .header{flex-direction:column;align-items:flex-start;gap:12px;padding:24px 16px;}
@@ -289,11 +291,12 @@ function renderRemarks(v){
     </div>
   </div>
   <div class="schedule-banner">
-    <div class="sch-item"><div class="sch-label">도착</div><div class="sch-value" id="out-checkin"></div></div>
+    <div class="sch-item"><div class="sch-label" id="out-checkin-label">도착</div><div class="sch-value" id="out-checkin"></div></div>
     <div class="sch-item"><div class="sch-label">출발</div><div class="sch-value" id="out-checkout"></div></div>
     <div class="sch-item"><div class="sch-label">골프장</div><div class="sch-value" id="out-course"></div></div>
     <div class="sch-item"><div class="sch-label">숙소</div><div class="sch-value" id="out-accom"></div></div>
   </div>
+  <div class="sch-note" id="out-arrnote" style="display:none;"></div>
   <div class="itin-section" id="itinSection" style="display:none;">
     <div class="section-title">📅 <span id="itin-title">여행 일정</span></div>
     <div id="out-itinerary"></div>
@@ -721,6 +724,11 @@ function renderQuote(data) {
   document.getElementById('out-persons').textContent  = data.persons + '명';
   document.getElementById('out-duration').textContent = data.duration;
   document.getElementById('out-checkin').textContent  = data.checkIn;
+  // 2026-12-29 도착 시간 안내: 견적서 만든 사람이 고른 값(arrivalType) — 없으면(예전 견적서) 예전 모습 그대로
+  { const _at = data.arrivalType, _lb = document.getElementById('out-checkin-label'), _nt = document.getElementById('out-arrnote');
+    if (_at === 'night') { _lb.textContent = '호텔 체크인'; _nt.textContent = '※ 밤에 출발해서 다음 날 새벽에 도착하는 일정입니다. 호텔은 도착 전날 밤부터 시작하고, 그날 1박이 포함되어 있습니다.'; _nt.style.display = 'block'; }
+    else if (_at === 'day') { _lb.textContent = '도착'; _nt.textContent = '※ 낮에 도착하는 일정입니다. 호텔은 도착한 날부터 시작합니다.'; _nt.style.display = 'block'; }
+    else { _lb.textContent = '도착'; _nt.style.display = 'none'; } }
   document.getElementById('out-checkout').textContent = data.checkOut;
   document.getElementById('out-course').textContent   = data.golfCourse;
   document.getElementById('out-accom').textContent    = data.accommodation;
