@@ -5541,6 +5541,20 @@ async function loadVisitorStats() {
         <div id="q2SeasonBadge" style="font-size:11px;font-weight:700;margin-top:3px;"></div></div>
       <div><label class="q2-lbl">골퍼 (명)</label><input class="q2-inp" type="number" id="q2Golfers" min="1" value="1" oninput="q2Recalc()"></div>
       <div><label class="q2-lbl">동반 비골퍼 (명)</label><input class="q2-inp" type="number" id="q2NonGolfers" min="0" value="0" oninput="q2Recalc()"></div>
+      <div class="full" id="q2HbBox" style="background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:12px;padding:12px 14px;">
+        <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;">🏨 호텔 예약 상황 <span style="font-weight:400;color:#6b7280;font-size:12px;">(PJ만 보는 내부 기록 · 손님 견적서·확정서에는 나오지 않습니다)</span></div>
+        <div class="q2-grid">
+          <div><label class="q2-lbl">예약 상태</label><select class="q2-inp" id="q2HbStatus"><option value="">입력 안 함</option><option value="done">✅ 예약 완료</option><option value="doing">⏳ 예약 진행 중</option><option value="cancel">❌ 취소됨</option></select></div>
+          <div><label class="q2-lbl">아고다 예약번호</label><input class="q2-inp" type="text" id="q2HbNo" placeholder="예: 1816978778"></div>
+          <div><label class="q2-lbl">호텔 이름</label><input class="q2-inp" type="text" id="q2HbName" placeholder="호텔 이름"></div>
+          <div><label class="q2-lbl">체크인</label><input class="q2-inp" type="date" id="q2HbIn" onchange="q2HbNightsCalc()"></div>
+          <div><label class="q2-lbl">체크아웃</label><input class="q2-inp" type="date" id="q2HbOut" onchange="q2HbNightsCalc()"></div>
+          <div><label class="q2-lbl">박수 <span style="font-weight:400;color:#9ca3af;">(날짜 넣으면 자동)</span></label><input class="q2-inp" type="number" id="q2HbNights" min="0"></div>
+          <div><label class="q2-lbl">객실 수</label><input class="q2-inp" type="number" id="q2HbRooms" min="0"></div>
+          <div><label class="q2-lbl">인원 (명)</label><input class="q2-inp" type="number" id="q2HbPax" min="0"></div>
+          <div class="full"><label class="q2-lbl">메모 <span style="font-weight:400;color:#9ca3af;">(예: 아고다 결제 금액, 예약자 이메일)</span></label><input class="q2-inp" type="text" id="q2HbNote"></div>
+        </div>
+      </div>
       <div class="full"><label class="q2-lbl">🗺️ 패키지 연결 — 일정표(아이티너리) + 포함/불포함 목록을 견적서에 그대로 넣습니다</label>
         <select class="q2-inp" id="qfPackage" onchange="qfPackageHint()"><option value="">선택 안 함</option></select>
         <div id="qfPackageHint" style="font-size:11.5px;color:#6b7280;margin-top:6px;line-height:1.5;"></div></div>
@@ -6012,7 +6026,8 @@ function q2BuildDoc(){
     remarks:q2Val('q2Remarks'), clientPin:'',
     itineraryPackageId:pkgId||'', itineraryTitle:pkg?pkg.title:'', itineraryHtml:pkg?pkg.trainingSchedule:'',
     packageInclYes:pkg?(pkg.inclYes||[]):[], packageInclNo:pkg?(pkg.inclNo||[]):[],
-    createdAt:new Date().toISOString(), status:'active'
+    createdAt:new Date().toISOString(), status:'active',
+    hotelBooking:q2HbCollect()
   };
 }
 // "직접 추가" 칸에 이름을 써놓고 ＋를 안 누른 항목이 있으면 저장 전에 자동으로 추가 (적어둔 차량 등이 빠지지 않도록)
@@ -6023,6 +6038,23 @@ function q2FlushPendingCustom(){
     if(el && el.value.trim()){ var nm=el.value.trim(); q2AddCustom(sec.key); added.push(nm); }
   });
   return added;
+}
+/* ── 🏨 호텔 예약 상황 (내부 기록, 2026-12-31) — 견적서/확정서 문서에 hotelBooking 으로 함께 저장. 손님 화면(my-quote.html)은 이 값을 읽지 않음 ── */
+function q2HbNightsCalc(){
+  var a=document.getElementById('q2HbIn').value, b=document.getElementById('q2HbOut').value;
+  if(a&&b){ var n=Math.round((new Date(b)-new Date(a))/86400000); if(n>0) document.getElementById('q2HbNights').value=n; }
+}
+function q2HbCollect(){
+  var g=function(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; };
+  var o={ status:g('q2HbStatus'), agodaNo:g('q2HbNo'), hotelName:g('q2HbName'), checkIn:g('q2HbIn'), checkOut:g('q2HbOut'), nights:g('q2HbNights'), rooms:g('q2HbRooms'), pax:g('q2HbPax'), note:g('q2HbNote') };
+  var any=Object.keys(o).some(function(k){return o[k];});
+  return any?o:null;
+}
+function q2HbFill(h){
+  h=h||{};
+  var set=function(id,v){ var e=document.getElementById(id); if(e) e.value=(v==null?'':v); };
+  set('q2HbStatus',h.status||''); set('q2HbNo',h.agodaNo); set('q2HbName',h.hotelName); set('q2HbIn',h.checkIn); set('q2HbOut',h.checkOut);
+  set('q2HbNights',h.nights); set('q2HbRooms',h.rooms); set('q2HbPax',h.pax); set('q2HbNote',h.note);
 }
 function qfSave(){
   var pending=q2FlushPendingCustom();
@@ -6044,6 +6076,7 @@ function qfSave(){
 function q2Reset(){
   Q2={ hotel:null, golf:{}, items:{}, custom:[] };
   ['q2Name','q2Contact','q2Checkin','q2Checkout','q2Remarks','q2PayDue'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  q2HbFill(null);
   var _at0=document.getElementById('q2ArrType'); if(_at0) _at0.value='night'; document.getElementById('q2Nights').value=4; document.getElementById('q2Golfers').value=1; document.getElementById('q2NonGolfers').value=0;
   document.getElementById('q2Hotel').value=''; document.getElementById('q2HotelBox').innerHTML='';
   var ps=document.getElementById('qfPackage'); if(ps){ ps.value=''; ps.removeAttribute('data-pending'); } qfPackageHint();
@@ -6140,7 +6173,7 @@ function qfLoadDoc(docId, d){
         golf:(d.golf||[]).map(function(x){return {id:x.id,name:x.name,rounds:x.rounds,php:x.php,inc:x.inc||{}};}),
         items:(d.items||[]).filter(function(x){return !x.custom;}).map(function(x){return {id:x.id,name:x.name,qty:x.qty,php:x.php,pax:x.pax};}),
         custom:(d.items||[]).filter(function(x){return x.custom;}).map(function(x){return {section:x.section,sectionLabel:x.sectionLabel,name:x.name,php:x.php,qty:x.qty,pax:x.pax};})
-      }).then(function(){ document.getElementById('q2No').value=d.quoteNo||docId||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; document.getElementById('q2PayDue').value=d.payDeadline||''; if(typeof showToast==='function') showToast('✅ '+(d.quoteNo||docId)+' '+(d.docType||'견적서')+' 불러오기 완료 — 저장하면 같은 번호로 고쳐집니다'); });
+      }).then(function(){ document.getElementById('q2No').value=d.quoteNo||docId||''; document.getElementById('q2Doctype').value=d.docType||'견적서'; document.getElementById('q2PayDue').value=d.payDeadline||''; q2HbFill(d.hotelBooking); if(typeof showToast==='function') showToast('✅ '+(d.quoteNo||docId)+' '+(d.docType||'견적서')+' 불러오기 완료 — 저장하면 같은 번호로 고쳐집니다'); });
     }
     // 구버전(v1) 견적서 — 기본 정보만 가져오고 항목은 새 형식으로 다시 고름
     return q2Prefill({ clientName:d.clientName, remarks:d.remarks, golfers:parseInt(d.persons)||1, packageId:d.itineraryPackageId, season:d.season,
