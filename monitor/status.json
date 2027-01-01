@@ -1,24 +1,55 @@
 {
  "latest": {
-  "at": "2026-12-31T21:55:26.971Z",
-  "atKST": "2027. 1. 1. AM 6:55:26",
-  "ok": true,
+  "at": "2027-01-01T11:16:52.290Z",
+  "atKST": "2027. 1. 1. PM 8:16:52",
+  "ok": false,
   "iclarkgolf": "정상",
-  "malmun": "정상",
-  "problems": [],
+  "malmun": "문제",
+  "problems": [
+   {
+    "site": "말문",
+    "what": "홈: 튜터 카드이(가) 안 나옴",
+    "detail": "https://malmunkorean.com/\n튜터 카드 0개 (최소 1)\n콘솔: [2027-01-01T11:16:24.132Z]  @firebase/firestore: Firestore (10.7.1): Could not reach Cloud Firestore backend. Backend didn't respond within 10 seconds.\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend."
+   }
+  ],
   "notes": [
    "아이클락골프: 주소 48개 확인",
-   "아이클락골프: 인증서 79일 남음",
+   "아이클락골프: 인증서 78일 남음",
    "말문: 주소 32개 확인",
-   "말문: 인증서 52일 남음",
+   "말문: 인증서 51일 남음",
    "아이클락골프: 핵심 화면 8/8개 정상",
-   "말문: 핵심 화면 8/8개 정상",
-   "아고다 데이터 8시간 전 갱신, 호텔 250개",
+   "말문: 핵심 화면 7/8개 정상",
+   "아고다 데이터 7시간 전 갱신, 호텔 248개",
    "자동 작업 3개 확인",
    "말문: 보안 문 4개 잠김 확인"
   ]
  },
  "history": [
+  {
+   "at": "2027-01-01T11:16:52.290Z",
+   "atKST": "2027. 1. 1. PM 8:16:52",
+   "ok": false,
+   "iclarkgolf": "정상",
+   "malmun": "문제",
+   "problems": [
+    {
+     "site": "말문",
+     "what": "홈: 튜터 카드이(가) 안 나옴",
+     "detail": "https://malmunkorean.com/\n튜터 카드 0개 (최소 1)\n콘솔: [2027-01-01T11:16:24.132Z]  @firebase/firestore: Firestore (10.7.1): Could not reach Cloud Firestore backend. Backend didn't respond within 10 seconds.\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend."
+    }
+   ],
+   "notes": [
+    "아이클락골프: 주소 48개 확인",
+    "아이클락골프: 인증서 78일 남음",
+    "말문: 주소 32개 확인",
+    "말문: 인증서 51일 남음",
+    "아이클락골프: 핵심 화면 8/8개 정상",
+    "말문: 핵심 화면 7/8개 정상",
+    "아고다 데이터 7시간 전 갱신, 호텔 248개",
+    "자동 작업 3개 확인",
+    "말문: 보안 문 4개 잠김 확인"
+   ]
+  },
   {
    "at": "2026-12-31T21:55:26.971Z",
    "atKST": "2027. 1. 1. AM 6:55:26",
